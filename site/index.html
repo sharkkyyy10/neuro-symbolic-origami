@@ -28,21 +28,205 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
-      <p class="kicker">Meaning Budget Lab · protocol 07</p>
+      <p class="kicker">Meaning Budget Lab · editable compression</p>
       <h1>Neuro-Symbolic Origami</h1>
       <p class="claim">
-        A 3D shape compressed into a few hundred bytes of constructive geometry, and the compressed file is
+        A 3D shape compressed into a few dozen bytes of constructive geometry, and the compressed file is
         itself an editable model.
       </p>
     </header>
     <main id="main">
       <section id="figure" aria-labelledby="figure-title">
         <h2 id="figure-title" class="visually-hidden">Interactive figure</h2>
-        <div id="figure-root" class="figure-root"></div>
+        <div id="figure-root"></div>
+        <p class="note" id="figure-note">
+          Every slider edits one number in the compressed file; the render is computed from those numbers
+          directly, with no mesh in between. Part names are borrowed from the shape generator's labels by
+          nearest match: the extraction itself is unlabeled.
+        </p>
+      </section>
+
+      <section id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>
+          We compress a 3D shape in three steps. A small neural signed distance field is fitted to samples
+          of the shape. A greedy search then extracts a program from that field: a tree of parametric
+          primitives joined by unions, smooth unions and differences, chosen by how much error each part
+          removes against a description-length penalty, then folded by mirror and rotational symmetry. An
+          optional coarse correction grid stores what the program cannot explain. Decoding is just
+          evaluating the program, so the file is also a parametric model: change a number and the shape
+          follows. Manufactured shapes compress to tens of bytes; organic shapes compress poorly, and we
+          show that too.
+        </p>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 170" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">Pipeline: asset samples, neural field, program search, program and correction grid, file, editable render</title>
+            <g class="dg-box">
+              <rect x="4" y="50" width="120" height="64" rx="6" />
+              <rect x="156" y="50" width="120" height="64" rx="6" />
+              <rect x="308" y="50" width="140" height="64" rx="6" class="accent" />
+              <rect x="480" y="50" width="120" height="64" rx="6" />
+              <rect x="632" y="50" width="124" height="64" rx="6" />
+            </g>
+            <g class="dg-text">
+              <text x="64" y="78">Asset</text><text x="64" y="98" class="small">SDF samples</text>
+              <text x="216" y="78">Neural field</text><text x="216" y="98" class="small">4 × 128 MLP</text>
+              <text x="378" y="78">Program search</text><text x="378" y="98" class="small">greedy + MDL + symmetry</text>
+              <text x="540" y="78">.nso file</text><text x="540" y="98" class="small">opcodes + float16</text>
+              <text x="694" y="78">Render / edit</text><text x="694" y="98" class="small">GLSL, sliders</text>
+            </g>
+            <g class="dg-arrow">
+              <path d="M124 82h28M276 82h28M448 82h28M600 82h28" />
+            </g>
+            <text x="378" y="146" class="small dg-note">optional: 32³ int8 correction grid where the program is off</text>
+            <text x="216" y="34" class="small dg-note">expensive, once</text>
+            <text x="694" y="34" class="small dg-note">cheap, every time</text>
+          </svg>
+        </figure>
+        <ol>
+          <li>
+            <strong>Neural field.</strong> Fourier features and a 4 × 128 MLP, trained on the CPU for 3,000
+            steps on samples near the surface (σ = 0.01 and 0.05) and uniform in the cube, with an eikonal
+            term.
+          </li>
+          <li>
+            <strong>Greedy residual search.</strong> Each step finds the regions where the field and the
+            program disagree, splits them where their cross-section jumps (a seat over four legs), and
+            proposes every primitive kind initialised from each piece: axis-aligned, rotated along its
+            principal axes, hollow shells, and tori from a circle fit. Candidates are fitted by gradient
+            descent on their exact distance functions and kept when the error they remove beats a
+            per-parameter penalty. Material can be added before earlier cuts, so a mug's handle goes in
+            before its cavity is hollowed.
+          </li>
+          <li>
+            <strong>Clean-up.</strong> Steps that no longer pay are pruned, near-axis rotations become free
+            axis codes, and mirrored pairs and rings of copies fold into <code>mirror</code> and
+            <code>repeat</code> nodes, each kept only under the same penalty.
+          </li>
+          <li>
+            <strong>File.</strong> One opcode byte per node and float16 parameters; optionally a 32³ int8
+            correction grid fitted to the original samples, zstd-compressed.
+          </li>
+        </ol>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <p id="results-summary">Loading measured results…</p>
+        <div id="chart-root" class="chart-wrap"></div>
+        <p class="note" id="chart-note"></p>
+        <div id="table-root" class="table-wrap"></div>
+      </section>
+
+      <section id="prior-art" aria-labelledby="prior-title">
+        <h2 id="prior-title">Prior art and what is different</h2>
+        <p>
+          <strong>Novelty status:</strong> close prior art exists; what is ours is the specific combination
+          and the product built on it, not a new technique. This work builds on:
+        </p>
+        <ul class="refs">
+          <li>
+            <a href="https://arxiv.org/abs/2103.03123">COIN: COmpression with Implicit Neural representations</a>
+            (Dupont et al., 2021), the neural-weights baseline here.
+          </li>
+          <li>
+            <a href="https://dl.acm.org/doi/10.1145/3272127.3275006">InverseCSG</a> (Du et al., SIGGRAPH Asia
+            2018): CSG programs recovered from shapes by program synthesis.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/1909.12252">Szalinski</a> (Nandi et al., PLDI 2020): equality
+            saturation that makes CSG programs editable with map and fold.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/1712.08290">CSGNet</a>,
+            <a href="https://arxiv.org/abs/2006.09102">UCSG-Net</a>,
+            <a href="https://arxiv.org/abs/2303.10613">SECAD-Net</a> and
+            <a href="https://arxiv.org/abs/2209.15632">ExtrudeNet</a>: learned CSG and CAD program inference.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2009.08026">ShapeAssembly</a> (Jones et al., 2020): programs of
+            parts for manufactured shapes.
+          </li>
+          <li>
+            AI-Feynman-style symbolic regression
+            (<a href="https://arxiv.org/abs/1905.11481">Udrescu and Tegmark, 2020</a>): fit a neural model, then
+            extract symbols from it.
+          </li>
+          <li>Reverse parametrisation of shapes into editable CAD sliders (2026).</li>
+          <li><a href="https://www.threekit.com/">Commercial parametric configurators</a> such as Threekit.</li>
+        </ul>
+        <p>
+          <strong>What is different here:</strong> the compressed file is the editable model, and that model
+          is small enough to travel inside a link together with its parameter ranges, constraints and an
+          optional merchant signature, with all rendering and checking done in the visitor's browser.
+        </p>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">Honest limits</h2>
+        <ul id="limits-list">
+          <li>
+            Lossy only. No lossless claims are made; quality is IoU on 128³ voxels against the original.
+          </li>
+          <li>
+            Organic shapes compress poorly: the blob in the gallery needs many parts and still misses detail.
+            The correction grid helps but costs kilobytes.
+          </li>
+          <li>
+            The shapes are procedural, from six families plus blobs. Real scans and CAD files are untested.
+          </li>
+          <li>
+            Encoding is slow (minutes per shape on a CPU) and greedy, so it can miss structure: the bracket's
+            drilled holes are often not recovered.
+          </li>
+          <li>Editing changes numbers, not topology: a slider cannot add a fifth leg.</li>
+        </ul>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy</h2>
+        <p>
+          This site has no accounts, cookies, analytics or third-party requests. Configurator links keep
+          everything in the URL fragment, which browsers never send to the server; signatures are checked in
+          your browser.
+        </p>
+      </section>
+
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <h2 id="reproduce-title">Reproduce</h2>
+        <pre><code>git clone https://github.com/sharkkyyy10/neuro-symbolic-origami
+cd neuro-symbolic-origami
+bash scripts/setup.sh                      # Python venv (CPU torch) + site tooling
+.venv/bin/nso shape chair --seed 3 --out data/chair.npz
+.venv/bin/nso encode data/chair.npz --out chair.nso --residual on
+.venv/bin/nso decode chair.nso --res 256 --out chair.ply
+.venv/bin/nso bench --full --out results/mbb.json   # the committed results
+.venv/bin/nso export-web                             # this page's programs
+bash scripts/check.sh                      # the full quality gate</code></pre>
+      </section>
+
+      <section id="cite" aria-labelledby="cite-title">
+        <h2 id="cite-title">Cite</h2>
+        <pre><code>@software{neuro_symbolic_origami_2026,
+  author = {sharkkyyy10},
+  title  = {Neuro-Symbolic Origami: compression that hands you back an editable model},
+  year   = {2026},
+  url    = {https://github.com/sharkkyyy10/neuro-symbolic-origami}
+}</code></pre>
+        <p>Machine-readable metadata is in <code>CITATION.cff</code>.</p>
       </section>
     </main>
     <footer class="footer">
-      <p>Part of the Meaning Budget programme.</p>
+      <p>
+        Part of the Meaning Budget programme ·
+        <a href="https://github.com/sharkkyyy10/graphdiet">GraphDiet</a> ·
+        <a href="https://github.com/sharkkyyy10/holographic-eigen-lattice">Holographic Eigen-Lattice</a> ·
+        <a href="https://github.com/sharkkyyy10/neuro-symbolic-origami">source (MIT)</a>
+      </p>
     </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>

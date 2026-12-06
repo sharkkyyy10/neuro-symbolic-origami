@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"
+    />
+    <title>Neuro-Symbolic Origami · shader self-test</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <h1>Shader self-test</h1>
+      <p>Compiles the GLSL from both compilers in this browser and compares 1,000 distances per program with Python.</p>
+      <pre id="result" data-status="running">running…</pre>
+    </main>
+    <script type="module" src="/src/check.ts"></script>
+  </body>
+</html>

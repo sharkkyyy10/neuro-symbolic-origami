@@ -37,3 +37,14 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   by exact ray-parity voxelisation. `bench --quick` uses two shapes, a 64-wide field and 400 steps.
 - **Full benchmark:** 7 families (6 manufactured + blob) × 2 seeds = 14 shapes, 4 worker processes,
   about 35 minutes on a 16-core laptop CPU.
+
+## Site
+
+- **Shader validation runs in headless Chromium, not glslang.** `glslangValidator` is not installed on
+  this machine (and not available from PyPI); the Python glslang test skips with that reason, as the plan
+  allows. The e2e test compiles the shaders from both compilers on a public self-test page
+  (`/glsl-check.html`) and compares 1,000 GPU distances per program with Python.
+- **Two GLSL compilers, one output.** The site compiles programs in TypeScript (configurator links carry
+  programs, not shaders); a unit test requires its output to be byte-identical to `nso/glsl.py`.
+- **Size badge:** shows the file with part names (what the download button gives you) and, in brackets,
+  the size without names, which is what the benchmark measures.

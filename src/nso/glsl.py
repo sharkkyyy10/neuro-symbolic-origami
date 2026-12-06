@@ -7,7 +7,7 @@ Two parameter modes:
 * ``named``: one ``uniform float`` per parameter, named by its node path with dots replaced
   (``chair.leg.height`` becomes ``u_chair_leg_height``); the path-to-uniform map is returned too.
 
-The generated ``float nso_sdf(vec3 p)`` mirrors :func:`nso.program.sdf` operation for operation.
+The compiled ``float nso_sdf(vec3 p)`` mirrors :func:`nso.program.sdf` operation for operation.
 """
 
 from __future__ import annotations

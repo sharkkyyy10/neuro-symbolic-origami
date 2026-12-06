@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from nso import __version__, bench, container, export, neural, pipeline, search, shapes
+from nso import __version__, bench, container, export, glsl, neural, pipeline, search, shapes
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Neuro-Symbolic Origami")
 
@@ -100,3 +100,25 @@ def export_web(
         raise typer.BadParameter(f"{details} not found: run `nso bench --full` first")
     doc = export.export(details, out)
     typer.echo(f"wrote {out} ({len(doc['programs'])} programs) and {out.parent / 'glsl-check.json'}")
+
+
+@app.command("glsl")
+def glsl_cmd(
+    nso: Path = typer.Argument(..., help="Input .nso file."),
+    out: Path = typer.Option(..., "--out", help="Output GLSL file."),
+    mode: str = typer.Option("named", "--mode", help="named: one uniform per node path; array: u_p[i]."),
+) -> None:
+    """Compile a .nso program into a GLSL ES 3.0 signed distance function (float nso_sdf(vec3 p))."""
+    if mode not in ("named", "array"):
+        raise typer.BadParameter("--mode must be 'named' or 'array'")
+    f = container.decode(nso.read_bytes())
+    sh = glsl.compile_program(f.program, mode)
+    header = (
+        "// compiled from "
+        + nso.name
+        + "; parameters:\n"
+        + "".join(f"//   {path} -> {name}\n" for path, name in sh.uniforms.items())
+    )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(header + sh.source)
+    typer.echo(f"wrote {out} ({sh.n_params} parameters)")

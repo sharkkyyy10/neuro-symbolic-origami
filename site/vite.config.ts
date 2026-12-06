@@ -9,7 +9,10 @@ export default defineConfig({
     target: "es2022",
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: { main: resolve(import.meta.dirname, "index.html") },
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        check: resolve(import.meta.dirname, "glsl-check.html"),
+      },
     },
   },
 });

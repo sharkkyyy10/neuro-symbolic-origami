@@ -53,3 +53,22 @@ def test_glslang_accepts_the_shader(prog: P.Program, tmp_path: Path) -> None:
     f.write_text(glsl.validation_shader(prog))
     result = subprocess.run(["glslangValidator", str(f)], capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_cli_writes_a_named_shader(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from nso import container
+    from nso.cli import app
+
+    prog = shapes.chair(1).program
+    assert prog is not None
+    nso = tmp_path / "chair.nso"
+    nso.write_bytes(container.encode(container.NsoFile(prog), names=True))
+    out = tmp_path / "chair.glsl"
+    r = CliRunner().invoke(app, ["glsl", str(nso), "--out", str(out)])
+    assert r.exit_code == 0, r.output
+    text = out.read_text()
+    assert "uniform float u_chair_leg_height;" in text
+    assert "//   chair.leg.height -> u_chair_leg_height" in text
+    assert "float nso_sdf(vec3 p)" in text
