@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from nso import __version__, bench, shapes
+from nso import __version__, bench, container, neural, pipeline, search, shapes
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Neuro-Symbolic Origami")
 
@@ -44,3 +44,43 @@ def shape(
         raise typer.BadParameter(str(exc)) from exc
     shapes.save_asset(shapes.sample_asset(s), out)
     typer.echo(f"wrote {out}")
+
+
+@app.command()
+def encode(
+    asset: Path = typer.Argument(..., help="Asset file from `nso shape` (.npz)."),
+    out: Path = typer.Option(..., "--out", help="Output .nso file."),
+    residual: str = typer.Option("off", "--residual", help="on/off: store a correction grid."),
+    names: bool = typer.Option(False, "--names/--no-names", help="Store node names in the file."),
+    steps: int = typer.Option(3000, "--steps", help="Neural field training steps."),
+    seed: int = typer.Option(0, "--seed"),
+) -> None:
+    """Compress an asset into an editable program (.nso)."""
+    if residual not in ("on", "off"):
+        raise typer.BadParameter("--residual must be 'on' or 'off'")
+    a = shapes.load_asset(asset)
+    cfg = pipeline.EncodeConfig(
+        field=neural.FieldConfig(steps=steps, seed=seed),
+        search=search.SearchConfig(seed=seed),
+        residual=residual == "on",
+    )
+    enc = pipeline.encode_asset(a, cfg, log=typer.echo)
+    data = enc.to_bytes(names=names)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    typer.echo(f"wrote {out}: {pipeline.summary(enc.file, data)}")
+
+
+@app.command()
+def decode(
+    nso: Path = typer.Argument(..., help="Input .nso file."),
+    out: Path = typer.Option(..., "--out", help="Output mesh (.ply)."),
+    res: int = typer.Option(256, "--res", help="Marching-cubes grid resolution."),
+) -> None:
+    """Decode a .nso file into a triangle mesh."""
+    data = nso.read_bytes()
+    f = container.decode(data)
+    verts, faces = pipeline.mesh(pipeline.decoded_sdf(f), res)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pipeline.write_ply(verts, faces, str(out))
+    typer.echo(f"wrote {out}: {len(verts)} vertices, {len(faces)} triangles from {pipeline.summary(f, data)}")

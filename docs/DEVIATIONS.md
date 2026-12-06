@@ -13,5 +13,6 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
 
 ## Python package
 
-- **Extra module `nso/rng.py`:** the single seeded-randomness helper (`rng(seed)`) the principles
+- **Extra modules:** `nso/pipeline.py` (the encoder end to end, shared by the CLI and the benchmark) and
+- **`nso/rng.py`:** the single seeded-randomness helper (`rng(seed)`) the principles
   require, kept apart from the geometry modules.

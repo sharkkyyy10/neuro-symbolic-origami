@@ -55,3 +55,27 @@ def test_cli_shape_writes_asset(tmp_path: Path) -> None:
     assert asset.points.shape[0] == asset.sdf.shape[0] > 100_000
     bad = CliRunner().invoke(app, ["shape", "teapot", "--out", str(tmp_path / "x.npz")])
     assert bad.exit_code != 0
+
+
+def test_cli_encode_and_decode(tmp_path: Path) -> None:
+    from nso import container
+    from nso import program as P
+
+    asset = tmp_path / "box.npz"
+    from nso import shapes
+
+    shape = shapes.from_program("box", 0, P.Program(P.Prim("box", (0.8, 0.5, 0.6))))
+    shapes.save_asset(shapes.sample_asset(shape, 6000, 12000, 6000), asset)
+    nso = tmp_path / "box.nso"
+    r = CliRunner().invoke(
+        app, ["encode", str(asset), "--out", str(nso), "--steps", "300", "--residual", "on", "--names"]
+    )
+    assert r.exit_code == 0, r.output
+    f = container.decode(nso.read_bytes())
+    assert f.residual is not None and f.program.name == "box"
+    ply = tmp_path / "box.ply"
+    r = CliRunner().invoke(app, ["decode", str(nso), "--out", str(ply), "--res", "48"])
+    assert r.exit_code == 0, r.output
+    assert ply.read_bytes().startswith(b"ply\n")
+    bad = CliRunner().invoke(app, ["encode", str(asset), "--out", str(nso), "--residual", "maybe"])
+    assert bad.exit_code != 0
