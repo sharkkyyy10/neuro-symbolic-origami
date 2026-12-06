@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Neuro-Symbolic Origami: compression that hands you back an editable model"
+type: software
+authors:
+  - alias: sharkkyyy10
+repository-code: "https://github.com/sharkkyyy10/neuro-symbolic-origami"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-06"
+keywords:
+  - signed distance fields
+  - constructive solid geometry
+  - program synthesis
+  - compression

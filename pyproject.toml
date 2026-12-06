@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuro-symbolic-origami"
+version = "0.1.0"
+description = "3D assets compressed into editable programs, from neural fields to constructive geometry you can change with a slider."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "sharkkyyy10" }]
+requires-python = ">=3.11"
+keywords = ["sdf", "csg", "compression", "program-synthesis", "neural-fields", "3d"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-image>=0.22",
+  "typer>=0.12",
+  "zstandard>=0.22",
+  "cryptography>=42",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11"]
+
+[project.urls]
+Homepage = "https://github.com/sharkkyyy10/neuro-symbolic-origami"
+Repository = "https://github.com/sharkkyyy10/neuro-symbolic-origami"
+Issues = "https://github.com/sharkkyyy10/neuro-symbolic-origami/issues"
+
+[project.scripts]
+nso = "nso.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nso"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/nso/cli.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+disallow_untyped_defs = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["zstandard.*", "skimage.*", "scipy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

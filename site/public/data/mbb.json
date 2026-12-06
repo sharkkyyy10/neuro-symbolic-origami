@@ -1,0 +1,47 @@
+{
+  "mbb_version": 1,
+  "protocol": "neuro-symbolic-origami",
+  "protocol_version": "0.1.0",
+  "task": "sphere_bootstrap",
+  "quality_metric": "iou_64",
+  "budget_unit": "bytes",
+  "runs": [
+    {
+      "method": "ours_program",
+      "points": [
+        {
+          "budget": 12.0,
+          "quality": 0.526123004687793,
+          "ci_low": 0.5036725704935748,
+          "ci_high": 0.5487851730369064,
+          "n": 6
+        }
+      ]
+    },
+    {
+      "method": "baseline:voxel_zstd",
+      "points": [
+        {
+          "budget": 75.83333333333333,
+          "quality": 0.8630534095925432,
+          "ci_low": 0.8339259883753682,
+          "ci_high": 0.8894075115497571,
+          "n": 6
+        },
+        {
+          "budget": 171.5,
+          "quality": 0.9345184063493982,
+          "ci_low": 0.9256756705520592,
+          "ci_high": 0.9441809820573107,
+          "n": 6
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.14.8",
+    "platform": "linux-x86_64",
+    "seed": 1234
+  },
+  "generated_by": "nso bench --full --out results/mbb.json"
+}
