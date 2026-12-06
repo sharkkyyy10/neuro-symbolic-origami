@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from nso import __version__, bench
+from nso import __version__, bench, shapes
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Neuro-Symbolic Origami")
 
@@ -28,4 +28,19 @@ def bench_cmd(
     if quick == full:
         raise typer.BadParameter("pass exactly one of --quick or --full")
     bench.write(bench.run(quick=quick, seed=seed), out)
+    typer.echo(f"wrote {out}")
+
+
+@app.command()
+def shape(
+    category: str = typer.Argument(..., help=f"One of: {', '.join(shapes.CATEGORIES)}"),
+    seed: int = typer.Option(0, "--seed"),
+    out: Path = typer.Option(..., "--out", help="Asset file to write (.npz)."),
+) -> None:
+    """Generate a seeded procedural shape and save its samples as an asset file."""
+    try:
+        s = shapes.make(category, seed)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    shapes.save_asset(shapes.sample_asset(s), out)
     typer.echo(f"wrote {out}")

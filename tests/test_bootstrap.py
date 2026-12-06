@@ -42,3 +42,16 @@ def test_committed_results_match_site_copy() -> None:
     b = json.loads((root / "site" / "public" / "data" / "mbb.json").read_text())
     assert a == b
     assert np.isfinite([p["quality"] for r in a["runs"] for p in r["points"]]).all()
+
+
+def test_cli_shape_writes_asset(tmp_path: Path) -> None:
+    from nso.shapes import load_asset
+
+    out = tmp_path / "chair.npz"
+    result = CliRunner().invoke(app, ["shape", "chair", "--seed", "3", "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    asset = load_asset(out)
+    assert asset.name == "chair" and asset.seed == 3
+    assert asset.points.shape[0] == asset.sdf.shape[0] > 100_000
+    bad = CliRunner().invoke(app, ["shape", "teapot", "--out", str(tmp_path / "x.npz")])
+    assert bad.exit_code != 0
