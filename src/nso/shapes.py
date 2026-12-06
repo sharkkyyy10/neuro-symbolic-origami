@@ -34,7 +34,7 @@ class Shape:
         return self.name
 
 
-def _from_program(name: str, seed: int, prog: P.Program) -> Shape:
+def from_program(name: str, seed: int, prog: P.Program) -> Shape:
     prog = P.auto_name(prog)
 
     def fn(p: Tensor) -> Tensor:
@@ -59,7 +59,7 @@ def chair(seed: int) -> Shape:
     bz = -seat_d / 2 + back_t / 2 + back_h / 2 * math.sin(tilt)
     back = P.Prim("box", (seat_w, back_h, back_t), (0.0, by, bz), rot=(tilt, 0.0, 0.0), name="back")
     root = P.union_all([seat, legs, back])
-    return _from_program("chair", seed, P.Program(root, "chair"))
+    return from_program("chair", seed, P.Program(root, "chair"))
 
 
 def table(seed: int) -> Shape:
@@ -77,7 +77,7 @@ def table(seed: int) -> Shape:
         name="leg",
     )
     root = P.union_all([top, P.Mirror(0, P.Mirror(2, leg, name="legs_z"), name="legs")])
-    return _from_program("table", seed, P.Program(root, "table"))
+    return from_program("table", seed, P.Program(root, "table"))
 
 
 def lamp(seed: int) -> Shape:
@@ -101,7 +101,7 @@ def lamp(seed: int) -> Shape:
     )
     stand = P.Op("union", base, pole, k=float(g.uniform(0.04, 0.08)), name="stand")
     root = P.Op("union", stand, P.Op("diff", outer, inner, name="shade_shell"), name="lamp")
-    return _from_program("lamp", seed, P.Program(root, "lamp"))
+    return from_program("lamp", seed, P.Program(root, "lamp"))
 
 
 def vase(seed: int) -> Shape:
@@ -123,7 +123,7 @@ def vase(seed: int) -> Shape:
         "cylinder", (cavity_r, y - FLOOR), (0.0, FLOOR + 0.08 + (y - FLOOR) / 2, 0.0), name="cavity"
     )
     root = P.Op("diff", body, cavity, name="vase")
-    return _from_program("vase", seed, P.Program(root, "vase"))
+    return from_program("vase", seed, P.Program(root, "vase"))
 
 
 def mug(seed: int) -> Shape:
@@ -135,7 +135,7 @@ def mug(seed: int) -> Shape:
     handle = P.Prim("torus", (hr, ht), (-0.15 + r, cy, 0.0), axis=2, name="handle")
     inner = P.Prim("cylinder", (r - wall, h), (-0.15, cy + wall, 0.0), name="inside")
     root = P.Op("diff", P.Op("union", body, handle, name="outer"), inner, name="mug")
-    return _from_program("mug", seed, P.Program(root, "mug"))
+    return from_program("mug", seed, P.Program(root, "mug"))
 
 
 def bracket(seed: int) -> Shape:
@@ -151,7 +151,7 @@ def bracket(seed: int) -> Shape:
     holes = P.Mirror(0, hole, name="holes")
     slot = P.Prim("cylinder", (hole_r, t * 3), (0.0, FLOOR + h * 0.65, -d / 2 + t / 2), axis=2, name="slot")
     root = P.Op("diff", P.Op("diff", body, holes, name="drilled"), slot, name="bracket")
-    return _from_program("bracket", seed, P.Program(root, "bracket"))
+    return from_program("bracket", seed, P.Program(root, "bracket"))
 
 
 @dataclass(frozen=True)
