@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"
+    />
+    <title>Neuro-Symbolic Origami · configurator</title>
+    <meta name="description" content="A product configurator that lives entirely in its link." />
+    <meta name="theme-color" content="#FBFAF6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="configurator">
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main" class="cfg">
+      <header class="cfg-head">
+        <p class="kicker"><a href="/">Neuro-Symbolic Origami</a> · configurator</p>
+        <h1 id="product-title">Configurator</h1>
+        <p id="signature" class="signature" role="status"></p>
+      </header>
+      <div class="cfg-grid">
+        <div class="stage">
+          <canvas id="viewport" tabindex="0" role="img" aria-label="Render of the configured product"></canvas>
+          <p id="link-size" class="badge"></p>
+        </div>
+        <div class="cfg-panel">
+          <div id="cfg-params" class="params"></div>
+          <fieldset id="materials" class="materials">
+            <legend>Material</legend>
+          </fieldset>
+          <ul id="flags" class="flags" aria-live="polite"></ul>
+          <p class="cfg-actions">
+            <button type="button" id="copy-link" class="button">Copy link</button>
+            <span id="copy-status" class="note" role="status"></span>
+          </p>
+          <details>
+            <summary>Embed on your site</summary>
+            <pre><code id="embed-code"></code></pre>
+          </details>
+          <section id="factory" hidden aria-labelledby="factory-title"></section>
+        </div>
+      </div>
+      <p class="note">
+        Everything above comes from the link itself: the program, the ranges you may change, the constraints
+        between parameters and the allowed materials. Nothing is stored on a server.
+      </p>
+    </main>
+    <script type="module" src="/src/c.ts"></script>
+  </body>
+</html>

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from nso import __version__, bench, container, export, glsl, neural, pipeline, search, shapes
+from nso import __version__, bench, container, export, glsl, linkcodec, neural, pipeline, search, shapes
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Neuro-Symbolic Origami")
 
@@ -122,3 +122,53 @@ def glsl_cmd(
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(header + sh.source)
     typer.echo(f"wrote {out} ({sh.n_params} parameters)")
+
+
+@app.command("link-vectors")
+def link_vectors(out: Path = typer.Option(Path("site/public/data/link-vectors.json"), "--out")) -> None:
+    """Write the configurator-link test vectors shared with the TypeScript codec."""
+    linkcodec.write_vectors(out)
+    typer.echo(f"wrote {out}")
+
+
+@app.command("link-keygen")
+def link_keygen(
+    out: Path = typer.Option(..., "--out", help="Private key file to create (keep it secret)."),
+) -> None:
+    """Create a merchant Ed25519 key; prints the public key for the embed URL (&k=...)."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    if out.exists():
+        raise typer.BadParameter(f"{out} exists; refusing to overwrite a key")
+    key = Ed25519PrivateKey.generate()
+    pem = key.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
+    )
+    out.write_bytes(pem)
+    out.chmod(0o600)
+    typer.echo(f"public key (k=): {linkcodec.b64url(key.public_key().public_bytes_raw())}")
+
+
+@app.command("link-sign")
+def link_sign(
+    payload: str = typer.Argument(..., help="The link payload (the part after #p=)."),
+    key: Path = typer.Option(..., "--key", help="Private key from `nso link-keygen`."),
+    price_cents: int | None = typer.Option(None, "--price-cents"),
+    currency: str = typer.Option("EUR", "--currency"),
+) -> None:
+    """Sign a configuration (optionally with a price) so the viewer can show it as merchant-issued."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    priv = serialization.load_pem_private_key(key.read_bytes(), password=None)
+    if not isinstance(priv, Ed25519PrivateKey):
+        raise typer.BadParameter("not an Ed25519 key")
+    link = linkcodec.decode(linkcodec.unb64url(payload))
+    if price_cents is not None:
+        from dataclasses import replace
+
+        link = replace(link, price_cents=price_cents, currency=currency)
+    signed = linkcodec.encode(linkcodec.sign(link, priv))
+    pub = linkcodec.b64url(priv.public_key().public_bytes_raw())
+    typer.echo(f"/c#p={linkcodec.b64url(signed)}&k={pub}")

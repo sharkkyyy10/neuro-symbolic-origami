@@ -122,6 +122,24 @@
         <div id="table-root" class="table-wrap"></div>
       </section>
 
+      <section id="configurator" aria-labelledby="configurator-title">
+        <h2 id="configurator-title">The configurator in a URL</h2>
+        <p>
+          Because the whole product is a few dozen bytes, it fits in a link. A merchant encodes the program,
+          the parameter ranges customers may change, constraints between parameters, and the allowed
+          materials into the fragment of a URL. The customer opens it and sees the product with sliders;
+          every customised variant is just another link, so there is nothing to store and no 3D file to
+          download.
+        </p>
+        <p>
+          Constraints travel with it: minimum and maximum values, ratios between parameters (one slider can
+          drive all four legs) and the list of allowed materials, all enforced by the viewer, so a link cannot
+          request an impossible product. A merchant can sign a quoted configuration with an Ed25519 key; the
+          visitor's browser verifies it, and any change drops the signature.
+        </p>
+        <p><a id="configurator-link" class="button" href="/c">Open the chair configurator</a></p>
+      </section>
+
       <section id="prior-art" aria-labelledby="prior-title">
         <h2 id="prior-title">Prior art and what is different</h2>
         <p>

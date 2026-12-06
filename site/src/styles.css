@@ -441,3 +441,79 @@ pre {
     max-height: none;
   }
 }
+
+/* ---------------------------------------------------------------- configurator */
+
+.cfg {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--u) * 4) calc(var(--u) * 3);
+}
+
+.cfg-panel .param {
+  grid-template-columns: 14ch minmax(0, 1fr) 7ch;
+}
+
+.cfg-head h1 {
+  margin-top: var(--u);
+}
+
+.cfg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  gap: calc(var(--u) * 3);
+}
+
+.signature {
+  font-size: var(--s-1);
+  padding: var(--u) calc(var(--u) * 1.5);
+  border-left: 3px solid var(--grid);
+}
+
+.signature[data-verdict="valid"] {
+  border-color: #2f7d4a;
+}
+
+.signature[data-verdict="invalid"],
+.signature[data-verdict="error"] {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.materials {
+  border: 0;
+  border-top: 1px solid var(--grid);
+  padding: var(--u) 0;
+  margin: calc(var(--u) * 2) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u) calc(var(--u) * 2);
+  font-size: var(--s-1);
+}
+
+.materials legend {
+  font-family: var(--mono);
+  color: var(--accent-ink);
+  padding: 0;
+}
+
+.materials input {
+  accent-color: var(--accent);
+}
+
+.flags {
+  font-size: var(--s-1);
+  color: var(--accent-ink);
+}
+
+.cfg-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+}
+
+@media (max-width: 860px) {
+  .cfg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

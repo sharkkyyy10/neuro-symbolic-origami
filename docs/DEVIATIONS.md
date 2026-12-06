@@ -48,3 +48,15 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   programs, not shaders); a unit test requires its output to be byte-identical to `nso/glsl.py`.
 - **Size badge:** shows the file with part names (what the download button gives you) and, in brackets,
   the size without names, which is what the benchmark measures.
+
+## Configurator links (P6b)
+
+- **The merchant's public key travels outside the signed payload** (`/c#p=…&k=…`, set by the merchant's
+  embed), so a forger cannot attach their own key. Signatures cover every byte of the payload, not only
+  the program bytes, so a price or a constraint cannot be changed either.
+- **Optional price** (cents and ISO 4217 code) inside the signed payload, to make "price-tagged"
+  configurations concrete; any customisation drops the signature and the page says so.
+- **Equality as a ratio constraint:** the demo chair ties three leg radii to the first with ratio
+  [1, 1], so one "leg thickness" slider drives all four legs without a new constraint kind.
+- **Extra CLI commands:** `nso link-vectors` (writes `site/public/data/link-vectors.json`),
+  `nso link-keygen` and `nso link-sign` for merchants.

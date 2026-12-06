@@ -1,0 +1,1156 @@
+{
+ "public_key": "ANBaHR6iUTltVXr71FiLPG2Z2-uXL-0QoyVi6ibc3Po",
+ "tampered_b64url": "AQdAQEBAQArNOh4tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUqkU978zUIWTf8p3XUHrtb0FkH72vq0AnPusIAS03d20y366jaqt91asrp2mzgX5IQ8psJZ_ouw-bgpBZOv71Aw",
+ "materials": [
+  "oak",
+  "walnut",
+  "birch plywood",
+  "white laminate",
+  "black ash",
+  "powder-coated steel",
+  "brushed aluminium",
+  "terracotta"
+ ],
+ "cases": [
+  {
+   "name": "chair",
+   "b64url": "AQRAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWly",
+   "bytes": 228,
+   "tree": {
+    "type": "op",
+    "kind": "union",
+    "k": null,
+    "a": {
+     "type": "op",
+     "kind": "union",
+     "k": null,
+     "a": {
+      "type": "op",
+      "kind": "union",
+      "k": null,
+      "a": {
+       "type": "op",
+       "kind": "union",
+       "k": null,
+       "a": {
+        "type": "op",
+        "kind": "union",
+        "k": null,
+        "a": {
+         "type": "prim",
+         "kind": "box",
+         "dims": [
+          0.85009765625,
+          0.08001708984375,
+          0.75
+         ],
+         "pos": [
+          0.0,
+          -0.04998779296875,
+          0.0
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "seat"
+        },
+        "b": {
+         "type": "prim",
+         "kind": "cylinder",
+         "dims": [
+          0.040008544921875,
+          0.7998046875
+         ],
+         "pos": [
+          0.3798828125,
+          -0.5,
+          0.330078125
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "leg_fl"
+        },
+        "name": ""
+       },
+       "b": {
+        "type": "prim",
+        "kind": "cylinder",
+        "dims": [
+         0.040008544921875,
+         0.7998046875
+        ],
+        "pos": [
+         -0.3798828125,
+         -0.5,
+         0.330078125
+        ],
+        "rot": null,
+        "axis": 1,
+        "name": "leg_fr"
+       },
+       "name": ""
+      },
+      "b": {
+       "type": "prim",
+       "kind": "cylinder",
+       "dims": [
+        0.040008544921875,
+        0.7998046875
+       ],
+       "pos": [
+        0.3798828125,
+        -0.5,
+        -0.330078125
+       ],
+       "rot": null,
+       "axis": 1,
+       "name": "leg_bl"
+      },
+      "name": ""
+     },
+     "b": {
+      "type": "prim",
+      "kind": "cylinder",
+      "dims": [
+       0.040008544921875,
+       0.7998046875
+      ],
+      "pos": [
+       -0.3798828125,
+       -0.5,
+       -0.330078125
+      ],
+      "rot": null,
+      "axis": 1,
+      "name": "leg_br"
+     },
+     "name": ""
+    },
+    "b": {
+     "type": "prim",
+     "kind": "box",
+     "dims": [
+      0.85009765625,
+      0.7001953125,
+      0.05999755859375
+     ],
+     "pos": [
+      0.0,
+      0.330078125,
+      -0.39990234375
+     ],
+     "rot": [
+      -0.1500244140625,
+      0.0,
+      0.0
+     ],
+     "axis": 1,
+     "name": "back"
+    },
+    "name": ""
+   },
+   "params": [
+    0.85009765625,
+    0.08001708984375,
+    0.75,
+    0.0,
+    -0.04998779296875,
+    0.0,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.85009765625,
+    0.7001953125,
+    0.05999755859375,
+    0.0,
+    0.330078125,
+    -0.39990234375,
+    -0.1500244140625,
+    0.0,
+    0.0
+   ],
+   "exposed": [
+    {
+     "index": 0,
+     "lo": 0.60009765625,
+     "hi": 1.2001953125,
+     "label": "Seat width"
+    },
+    {
+     "index": 2,
+     "lo": 0.5498046875,
+     "hi": 1.0,
+     "label": "Seat depth"
+    },
+    {
+     "index": 27,
+     "lo": 0.39990234375,
+     "hi": 1.0,
+     "label": "Back height"
+    },
+    {
+     "index": 32,
+     "lo": -0.449951171875,
+     "hi": 0.0,
+     "label": "Back tilt"
+    },
+    {
+     "index": 6,
+     "lo": 0.024993896484375,
+     "hi": 0.07000732421875,
+     "label": "Leg thickness"
+    }
+   ],
+   "ratios": [
+    {
+     "a": 26,
+     "b": 0,
+     "lo": 0.89990234375,
+     "hi": 1.099609375
+    },
+    {
+     "a": 11,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 16,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 21,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   ],
+   "materials": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "selected": 1,
+   "mm_per_unit": 500,
+   "title": "Oslo chair",
+   "price_cents": null,
+   "currency": "EUR",
+   "signed": false,
+   "enforced": {
+    "values": [
+     0.85009765625,
+     0.08001708984375,
+     0.75,
+     0.0,
+     -0.04998779296875,
+     0.0,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.85009765625,
+     0.7001953125,
+     0.05999755859375,
+     0.0,
+     0.330078125,
+     -0.39990234375,
+     -0.1500244140625,
+     0.0,
+     0.0
+    ],
+    "flags": 0,
+    "selected": 1
+   }
+  },
+  {
+   "name": "priced",
+   "b64url": "AQZAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUg",
+   "bytes": 235,
+   "tree": {
+    "type": "op",
+    "kind": "union",
+    "k": null,
+    "a": {
+     "type": "op",
+     "kind": "union",
+     "k": null,
+     "a": {
+      "type": "op",
+      "kind": "union",
+      "k": null,
+      "a": {
+       "type": "op",
+       "kind": "union",
+       "k": null,
+       "a": {
+        "type": "op",
+        "kind": "union",
+        "k": null,
+        "a": {
+         "type": "prim",
+         "kind": "box",
+         "dims": [
+          0.85009765625,
+          0.08001708984375,
+          0.75
+         ],
+         "pos": [
+          0.0,
+          -0.04998779296875,
+          0.0
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "seat"
+        },
+        "b": {
+         "type": "prim",
+         "kind": "cylinder",
+         "dims": [
+          0.040008544921875,
+          0.7998046875
+         ],
+         "pos": [
+          0.3798828125,
+          -0.5,
+          0.330078125
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "leg_fl"
+        },
+        "name": ""
+       },
+       "b": {
+        "type": "prim",
+        "kind": "cylinder",
+        "dims": [
+         0.040008544921875,
+         0.7998046875
+        ],
+        "pos": [
+         -0.3798828125,
+         -0.5,
+         0.330078125
+        ],
+        "rot": null,
+        "axis": 1,
+        "name": "leg_fr"
+       },
+       "name": ""
+      },
+      "b": {
+       "type": "prim",
+       "kind": "cylinder",
+       "dims": [
+        0.040008544921875,
+        0.7998046875
+       ],
+       "pos": [
+        0.3798828125,
+        -0.5,
+        -0.330078125
+       ],
+       "rot": null,
+       "axis": 1,
+       "name": "leg_bl"
+      },
+      "name": ""
+     },
+     "b": {
+      "type": "prim",
+      "kind": "cylinder",
+      "dims": [
+       0.040008544921875,
+       0.7998046875
+      ],
+      "pos": [
+       -0.3798828125,
+       -0.5,
+       -0.330078125
+      ],
+      "rot": null,
+      "axis": 1,
+      "name": "leg_br"
+     },
+     "name": ""
+    },
+    "b": {
+     "type": "prim",
+     "kind": "box",
+     "dims": [
+      0.85009765625,
+      0.7001953125,
+      0.05999755859375
+     ],
+     "pos": [
+      0.0,
+      0.330078125,
+      -0.39990234375
+     ],
+     "rot": [
+      -0.1500244140625,
+      0.0,
+      0.0
+     ],
+     "axis": 1,
+     "name": "back"
+    },
+    "name": ""
+   },
+   "params": [
+    0.85009765625,
+    0.08001708984375,
+    0.75,
+    0.0,
+    -0.04998779296875,
+    0.0,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.85009765625,
+    0.7001953125,
+    0.05999755859375,
+    0.0,
+    0.330078125,
+    -0.39990234375,
+    -0.1500244140625,
+    0.0,
+    0.0
+   ],
+   "exposed": [
+    {
+     "index": 0,
+     "lo": 0.60009765625,
+     "hi": 1.2001953125,
+     "label": "Seat width"
+    },
+    {
+     "index": 2,
+     "lo": 0.5498046875,
+     "hi": 1.0,
+     "label": "Seat depth"
+    },
+    {
+     "index": 27,
+     "lo": 0.39990234375,
+     "hi": 1.0,
+     "label": "Back height"
+    },
+    {
+     "index": 32,
+     "lo": -0.449951171875,
+     "hi": 0.0,
+     "label": "Back tilt"
+    },
+    {
+     "index": 6,
+     "lo": 0.024993896484375,
+     "hi": 0.07000732421875,
+     "label": "Leg thickness"
+    }
+   ],
+   "ratios": [
+    {
+     "a": 26,
+     "b": 0,
+     "lo": 0.89990234375,
+     "hi": 1.099609375
+    },
+    {
+     "a": 11,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 16,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 21,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   ],
+   "materials": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "selected": 1,
+   "mm_per_unit": 500,
+   "title": "Oslo chair",
+   "price_cents": 34900,
+   "currency": "EUR",
+   "signed": false,
+   "enforced": {
+    "values": [
+     0.85009765625,
+     0.08001708984375,
+     0.75,
+     0.0,
+     -0.04998779296875,
+     0.0,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.85009765625,
+     0.7001953125,
+     0.05999755859375,
+     0.0,
+     0.330078125,
+     -0.39990234375,
+     -0.1500244140625,
+     0.0,
+     0.0
+    ],
+    "flags": 0,
+    "selected": 1
+   }
+  },
+  {
+   "name": "signed",
+   "b64url": "AQdAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUqkU978zUIWTf8p3XUHrtb0FkH72vq0AnPusIAS03d20y366jaqt91asrp2mzgX5IQ8psJZ_ouw-bgpBZOv71Aw",
+   "bytes": 299,
+   "tree": {
+    "type": "op",
+    "kind": "union",
+    "k": null,
+    "a": {
+     "type": "op",
+     "kind": "union",
+     "k": null,
+     "a": {
+      "type": "op",
+      "kind": "union",
+      "k": null,
+      "a": {
+       "type": "op",
+       "kind": "union",
+       "k": null,
+       "a": {
+        "type": "op",
+        "kind": "union",
+        "k": null,
+        "a": {
+         "type": "prim",
+         "kind": "box",
+         "dims": [
+          0.85009765625,
+          0.08001708984375,
+          0.75
+         ],
+         "pos": [
+          0.0,
+          -0.04998779296875,
+          0.0
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "seat"
+        },
+        "b": {
+         "type": "prim",
+         "kind": "cylinder",
+         "dims": [
+          0.040008544921875,
+          0.7998046875
+         ],
+         "pos": [
+          0.3798828125,
+          -0.5,
+          0.330078125
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "leg_fl"
+        },
+        "name": ""
+       },
+       "b": {
+        "type": "prim",
+        "kind": "cylinder",
+        "dims": [
+         0.040008544921875,
+         0.7998046875
+        ],
+        "pos": [
+         -0.3798828125,
+         -0.5,
+         0.330078125
+        ],
+        "rot": null,
+        "axis": 1,
+        "name": "leg_fr"
+       },
+       "name": ""
+      },
+      "b": {
+       "type": "prim",
+       "kind": "cylinder",
+       "dims": [
+        0.040008544921875,
+        0.7998046875
+       ],
+       "pos": [
+        0.3798828125,
+        -0.5,
+        -0.330078125
+       ],
+       "rot": null,
+       "axis": 1,
+       "name": "leg_bl"
+      },
+      "name": ""
+     },
+     "b": {
+      "type": "prim",
+      "kind": "cylinder",
+      "dims": [
+       0.040008544921875,
+       0.7998046875
+      ],
+      "pos": [
+       -0.3798828125,
+       -0.5,
+       -0.330078125
+      ],
+      "rot": null,
+      "axis": 1,
+      "name": "leg_br"
+     },
+     "name": ""
+    },
+    "b": {
+     "type": "prim",
+     "kind": "box",
+     "dims": [
+      0.85009765625,
+      0.7001953125,
+      0.05999755859375
+     ],
+     "pos": [
+      0.0,
+      0.330078125,
+      -0.39990234375
+     ],
+     "rot": [
+      -0.1500244140625,
+      0.0,
+      0.0
+     ],
+     "axis": 1,
+     "name": "back"
+    },
+    "name": ""
+   },
+   "params": [
+    0.85009765625,
+    0.08001708984375,
+    0.75,
+    0.0,
+    -0.04998779296875,
+    0.0,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.85009765625,
+    0.7001953125,
+    0.05999755859375,
+    0.0,
+    0.330078125,
+    -0.39990234375,
+    -0.1500244140625,
+    0.0,
+    0.0
+   ],
+   "exposed": [
+    {
+     "index": 0,
+     "lo": 0.60009765625,
+     "hi": 1.2001953125,
+     "label": "Seat width"
+    },
+    {
+     "index": 2,
+     "lo": 0.5498046875,
+     "hi": 1.0,
+     "label": "Seat depth"
+    },
+    {
+     "index": 27,
+     "lo": 0.39990234375,
+     "hi": 1.0,
+     "label": "Back height"
+    },
+    {
+     "index": 32,
+     "lo": -0.449951171875,
+     "hi": 0.0,
+     "label": "Back tilt"
+    },
+    {
+     "index": 6,
+     "lo": 0.024993896484375,
+     "hi": 0.07000732421875,
+     "label": "Leg thickness"
+    }
+   ],
+   "ratios": [
+    {
+     "a": 26,
+     "b": 0,
+     "lo": 0.89990234375,
+     "hi": 1.099609375
+    },
+    {
+     "a": 11,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 16,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 21,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   ],
+   "materials": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "selected": 1,
+   "mm_per_unit": 500,
+   "title": "Oslo chair",
+   "price_cents": 34900,
+   "currency": "EUR",
+   "signed": true,
+   "enforced": {
+    "values": [
+     0.85009765625,
+     0.08001708984375,
+     0.75,
+     0.0,
+     -0.04998779296875,
+     0.0,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.85009765625,
+     0.7001953125,
+     0.05999755859375,
+     0.0,
+     0.330078125,
+     -0.39990234375,
+     -0.1500244140625,
+     0.0,
+     0.0
+    ],
+    "flags": 0,
+    "selected": 1
+   }
+  },
+  {
+   "name": "out_of_range",
+   "b64url": "AQRAQEBAQAoAQB8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWly",
+   "bytes": 228,
+   "tree": {
+    "type": "op",
+    "kind": "union",
+    "k": null,
+    "a": {
+     "type": "op",
+     "kind": "union",
+     "k": null,
+     "a": {
+      "type": "op",
+      "kind": "union",
+      "k": null,
+      "a": {
+       "type": "op",
+       "kind": "union",
+       "k": null,
+       "a": {
+        "type": "op",
+        "kind": "union",
+        "k": null,
+        "a": {
+         "type": "prim",
+         "kind": "box",
+         "dims": [
+          2.0,
+          0.08001708984375,
+          0.75
+         ],
+         "pos": [
+          0.0,
+          -0.04998779296875,
+          0.0
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "seat"
+        },
+        "b": {
+         "type": "prim",
+         "kind": "cylinder",
+         "dims": [
+          0.040008544921875,
+          0.7998046875
+         ],
+         "pos": [
+          0.3798828125,
+          -0.5,
+          0.330078125
+         ],
+         "rot": null,
+         "axis": 1,
+         "name": "leg_fl"
+        },
+        "name": ""
+       },
+       "b": {
+        "type": "prim",
+        "kind": "cylinder",
+        "dims": [
+         0.040008544921875,
+         0.7998046875
+        ],
+        "pos": [
+         -0.3798828125,
+         -0.5,
+         0.330078125
+        ],
+        "rot": null,
+        "axis": 1,
+        "name": "leg_fr"
+       },
+       "name": ""
+      },
+      "b": {
+       "type": "prim",
+       "kind": "cylinder",
+       "dims": [
+        0.040008544921875,
+        0.7998046875
+       ],
+       "pos": [
+        0.3798828125,
+        -0.5,
+        -0.330078125
+       ],
+       "rot": null,
+       "axis": 1,
+       "name": "leg_bl"
+      },
+      "name": ""
+     },
+     "b": {
+      "type": "prim",
+      "kind": "cylinder",
+      "dims": [
+       0.040008544921875,
+       0.7998046875
+      ],
+      "pos": [
+       -0.3798828125,
+       -0.5,
+       -0.330078125
+      ],
+      "rot": null,
+      "axis": 1,
+      "name": "leg_br"
+     },
+     "name": ""
+    },
+    "b": {
+     "type": "prim",
+     "kind": "box",
+     "dims": [
+      0.85009765625,
+      0.7001953125,
+      0.05999755859375
+     ],
+     "pos": [
+      0.0,
+      0.330078125,
+      -0.39990234375
+     ],
+     "rot": [
+      -0.1500244140625,
+      0.0,
+      0.0
+     ],
+     "axis": 1,
+     "name": "back"
+    },
+    "name": ""
+   },
+   "params": [
+    2.0,
+    0.08001708984375,
+    0.75,
+    0.0,
+    -0.04998779296875,
+    0.0,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.040008544921875,
+    0.7998046875,
+    -0.3798828125,
+    -0.5,
+    -0.330078125,
+    0.85009765625,
+    0.7001953125,
+    0.05999755859375,
+    0.0,
+    0.330078125,
+    -0.39990234375,
+    -0.1500244140625,
+    0.0,
+    0.0
+   ],
+   "exposed": [
+    {
+     "index": 0,
+     "lo": 0.60009765625,
+     "hi": 1.2001953125,
+     "label": "Seat width"
+    },
+    {
+     "index": 2,
+     "lo": 0.5498046875,
+     "hi": 1.0,
+     "label": "Seat depth"
+    },
+    {
+     "index": 27,
+     "lo": 0.39990234375,
+     "hi": 1.0,
+     "label": "Back height"
+    },
+    {
+     "index": 32,
+     "lo": -0.449951171875,
+     "hi": 0.0,
+     "label": "Back tilt"
+    },
+    {
+     "index": 6,
+     "lo": 0.024993896484375,
+     "hi": 0.07000732421875,
+     "label": "Leg thickness"
+    }
+   ],
+   "ratios": [
+    {
+     "a": 26,
+     "b": 0,
+     "lo": 0.89990234375,
+     "hi": 1.099609375
+    },
+    {
+     "a": 11,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 16,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    {
+     "a": 21,
+     "b": 6,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   ],
+   "materials": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "selected": 1,
+   "mm_per_unit": 500,
+   "title": "Oslo chair",
+   "price_cents": null,
+   "currency": "EUR",
+   "signed": false,
+   "enforced": {
+    "values": [
+     1.2001953125,
+     0.08001708984375,
+     0.75,
+     0.0,
+     -0.04998779296875,
+     0.0,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     0.3798828125,
+     -0.5,
+     -0.330078125,
+     0.040008544921875,
+     0.7998046875,
+     -0.3798828125,
+     -0.5,
+     -0.330078125,
+     1.0800585746765137,
+     0.7001953125,
+     0.05999755859375,
+     0.0,
+     0.330078125,
+     -0.39990234375,
+     -0.1500244140625,
+     0.0,
+     0.0
+    ],
+    "flags": 2,
+    "selected": 1
+   }
+  }
+ ]
+}

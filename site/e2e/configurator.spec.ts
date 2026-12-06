@@ -1,0 +1,80 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { expect, type Page, test } from "@playwright/test";
+
+const vectors = JSON.parse(readFileSync("public/data/link-vectors.json", "utf8")) as {
+  public_key: string;
+  tampered_b64url: string;
+  cases: { name: string; b64url: string }[];
+};
+const payload = (name: string) => vectors.cases.find((c) => c.name === name)?.b64url ?? "";
+
+async function frames(page: Page): Promise<number> {
+  return Number((await page.locator("#viewport").getAttribute("data-frames")) ?? "0");
+}
+
+async function pixelHash(page: Page): Promise<string> {
+  const url = await page.evaluate(() =>
+    (document.getElementById("viewport") as HTMLCanvasElement).toDataURL("image/png"),
+  );
+  return createHash("sha256").update(url).digest("hex");
+}
+
+test.use({ viewport: { width: 1100, height: 800 } });
+
+test("changing a slider updates the URL, and reloading it reproduces the identical render", async ({
+  page,
+}) => {
+  await page.goto(`/c#p=${payload("chair")}`);
+  await expect.poll(() => frames(page)).toBeGreaterThan(0);
+  const before = page.url();
+  const n = await frames(page);
+  const slider = page.locator("#cfg-params input[type=range]").first();
+  await slider.focus();
+  for (let i = 0; i < 25; i++) await page.keyboard.press("ArrowRight");
+  await expect.poll(() => page.url()).not.toBe(before);
+  await expect.poll(() => frames(page)).toBeGreaterThan(n);
+  await page.waitForTimeout(300);
+  const edited = page.url();
+  const hash = await pixelHash(page);
+  await expect(page.locator("#signature")).toHaveAttribute("data-verdict", "custom");
+
+  await page.goto("about:blank");
+  await page.goto(edited);
+  await expect.poll(() => frames(page)).toBeGreaterThan(0);
+  await page.waitForTimeout(300);
+  expect(page.url()).toBe(edited);
+  expect(await pixelHash(page)).toBe(hash);
+});
+
+test("a merchant-signed link verifies and shows its price", async ({ page }) => {
+  await page.goto(`/c#p=${payload("signed")}&k=${vectors.public_key}`);
+  const sig = page.locator("#signature");
+  await expect(sig).toHaveAttribute("data-verdict", "valid");
+  await expect(sig).toContainText("€349.00");
+});
+
+test("a tampered signed link fails verification", async ({ page }) => {
+  await page.goto(`/c#p=${vectors.tampered_b64url}&k=${vectors.public_key}`);
+  await expect(page.locator("#signature")).toHaveAttribute("data-verdict", /invalid|error/);
+});
+
+test("an out-of-range parameter is clamped and flagged", async ({ page }) => {
+  await page.goto(`/c#p=${payload("out_of_range")}`);
+  await expect(page.locator("#flags")).toContainText("Seat width clamped");
+  const seat = page.locator("#cfg-params input[type=range]").first();
+  expect(Number(await seat.inputValue())).toBeLessThanOrEqual(Number(await seat.getAttribute("max")));
+});
+
+test("the configurator loads with no console errors and offers an embed snippet", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/c");
+  await expect(page.locator("#product-title")).toHaveText("Oslo chair");
+  await expect(page.locator("#embed-code")).toContainText("<iframe");
+  await expect.poll(() => page.url()).toContain("#p=");
+  expect(errors).toEqual([]);
+});
