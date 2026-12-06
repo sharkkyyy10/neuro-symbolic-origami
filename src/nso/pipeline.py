@@ -56,7 +56,7 @@ def encode_asset(
     say("searching for a program")
     result = search.search(field_fn(field), asset.surface, cfg.search, name=asset.name, log=say)
     prog = container.quantize(result.program)
-    res = residual.fit_residual(field_fn(field), prog, cfg.tau) if cfg.residual else None
+    res = residual.fit_residual_samples(asset.points, asset.sdf, prog, cfg.tau) if cfg.residual else None
     return Encoded(container.NsoFile(prog, res), field, result)
 
 

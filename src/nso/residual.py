@@ -81,3 +81,41 @@ def corrected(prog: P.Program, residual: Residual | None) -> SDF:
         return d.to(p.dtype)
 
     return fn
+
+
+def fit_residual_samples(
+    points: np.ndarray, values: np.ndarray, prog: P.Program, tau: float = 0.01, res: int = RES
+) -> Residual:
+    """Quantise ``asset - prog`` from the asset's own samples: a trilinear-weighted mean per grid node.
+
+    Fitting to the samples rather than to the neural field means the correction can also undo the
+    field's own errors, not only the program's.
+    """
+    near = np.abs(values) < SHELL
+    pts, vals = points[near].astype(np.float64), values[near].astype(np.float64)
+    with torch.no_grad():
+        diff = vals - P.sdf(prog, torch.from_numpy(pts)).numpy()
+    f = (pts / BOUND + 1.0) / 2.0 * res - 0.5  # fractional node index (cell-centred nodes)
+    i0 = np.floor(f).astype(np.int64)
+    w = f - i0
+    num = np.zeros(res**3)
+    den = np.zeros(res**3)
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                idx = i0 + np.array([dx, dy, dz])
+                ok = np.all((idx >= 0) & (idx < res), axis=1)
+                wt = (
+                    (w[:, 0] if dx else 1 - w[:, 0])
+                    * (w[:, 1] if dy else 1 - w[:, 1])
+                    * (w[:, 2] if dz else 1 - w[:, 2])
+                )[ok]
+                flat = (idx[ok, 0] * res + idx[ok, 1]) * res + idx[ok, 2]
+                np.add.at(num, flat, wt * diff[ok])
+                np.add.at(den, flat, wt)
+    mean = np.where(den > 1e-3, num / np.maximum(den, 1e-12), 0.0)
+    mean = np.where(np.abs(mean) > tau, mean, 0.0)
+    peak = float(np.abs(mean).max())
+    scale = float(np.float16(max(peak / 127.0, 1e-4)))
+    data = np.clip(np.round(mean / scale), -127, 127).astype(np.int8).reshape(res, res, res)
+    return Residual(res, scale, data)

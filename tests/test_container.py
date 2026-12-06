@@ -118,3 +118,18 @@ def test_ply_is_wound_outward(tmp_path: object) -> None:
     t = v[rec["i"]]
     volume = np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2])).sum() / 6
     assert volume == pytest.approx(4 / 3 * np.pi * 0.125, rel=0.02)
+
+
+def test_sample_residual_corrects_toward_the_data() -> None:
+    shape = shapes.mug(1)
+    assert shape.program is not None
+    asset = shapes.sample_asset(shape, n_surface=20_000, n_near=60_000, n_uniform=20_000)
+    flat = P.flat_values(shape.program)
+    rough = P.with_params(shape.program, flat * 1.04)  # every size and position 4% off
+    res = residual.fit_residual_samples(asset.points, asset.sdf, rough, tau=0.005)
+    ref = metrics.occupancy(shape.sdf, 96)
+    plain = metrics.iou(metrics.occupancy(residual.corrected(rough, None), 96), ref)
+    fixed = metrics.iou(metrics.occupancy(residual.corrected(rough, res), 96), ref)
+    assert fixed > plain + 0.03
+    exact = residual.fit_residual_samples(asset.points, asset.sdf, shape.program, tau=0.005)
+    assert exact.nonzero_fraction() == 0.0

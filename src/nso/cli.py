@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from nso import __version__, bench, container, neural, pipeline, search, shapes
+from nso import __version__, bench, container, export, neural, pipeline, search, shapes
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Neuro-Symbolic Origami")
 
@@ -27,8 +27,10 @@ def bench_cmd(
     """Run the Meaning Budget Benchmark and write an MBB result file."""
     if quick == full:
         raise typer.BadParameter("pass exactly one of --quick or --full")
-    bench.write(bench.run(quick=quick, seed=seed), out)
-    typer.echo(f"wrote {out}")
+    doc, details = bench.run(quick=quick, seed=seed)
+    bench.write(doc, out)
+    bench.write(details, out.with_name(out.stem + ".details.json"))
+    typer.echo(f"wrote {out} in {details['seconds']} s")
 
 
 @app.command()
@@ -84,3 +86,17 @@ def decode(
     out.parent.mkdir(parents=True, exist_ok=True)
     pipeline.write_ply(verts, faces, str(out))
     typer.echo(f"wrote {out}: {len(verts)} vertices, {len(faces)} triangles from {pipeline.summary(f, data)}")
+
+
+@app.command("export-web")
+def export_web(
+    out: Path = typer.Option(Path("site/public/data/programs.json"), "--out"),
+    details: Path = typer.Option(
+        Path("results/mbb.details.json"), "--details", help="Full benchmark details."
+    ),
+) -> None:
+    """Write the site's showcase programs (with parameter metadata) and the shader check data."""
+    if not details.exists():
+        raise typer.BadParameter(f"{details} not found: run `nso bench --full` first")
+    doc = export.export(details, out)
+    typer.echo(f"wrote {out} ({len(doc['programs'])} programs) and {out.parent / 'glsl-check.json'}")

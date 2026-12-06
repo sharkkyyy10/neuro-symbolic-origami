@@ -317,6 +317,7 @@ class SearchResult:
     program: P.Program
     loss: float
     history: list[str]
+    snapshots: list[P.Program] = field(default_factory=list)  # the program after each greedy step
 
 
 def _local_mask(target: Target, node: P.Node, margin: float = 0.12) -> Tensor:
@@ -424,6 +425,7 @@ def search(
     voxel = 2.0 / res
 
     state = State()
+    snapshots: list[P.Program] = []
     acc = torch.full((target.n,), fit.DELTA, dtype=torch.float64)  # "nothing here", at the band edge
     params_used = 0
 
@@ -505,6 +507,7 @@ def search(
         prog, _ = fit.fit_program(state.program(name), target, cfg.refine_every_steps, lr=0.004)
         state = state_from_program(prog)
         acc = _values(prog, target.points)
+        snapshots.append(P.auto_name(prog))
         kind = elem.node.kind if isinstance(elem.node, P.Prim) else "node"
         blend = " smooth" if elem.k is not None else ""
         where = "" if slot.index == len(state.steps) - len(_split_shell(elem)) else " (before cuts)"
@@ -521,7 +524,7 @@ def search(
     state, prog, loss = snap_rotations(state, target, cfg, name, note)
     if cfg.symmetry:
         state, prog, loss = symmetrize(state, target, cfg, name, note)
-    return SearchResult(P.auto_name(prog), loss, history)
+    return SearchResult(P.auto_name(prog), loss, history, snapshots)
 
 
 # ---------------------------------------------------------------- clean-up passes

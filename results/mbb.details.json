@@ -1,0 +1,1928 @@
+{
+  "config": "full",
+  "seconds": 2061.5,
+  "shapes": [
+    {
+      "shape": "chair",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9476347552290276
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9131705890951616
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.928679593721145
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 20,
+          "iou": 0.43115735461801596,
+          "params": 6
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 42,
+          "iou": 0.8394228172383194,
+          "params": 16
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 54,
+          "iou": 0.8778125120605148,
+          "params": 21
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 66,
+          "iou": 0.9132834208088917,
+          "params": 26
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 78,
+          "iou": 0.9489425748687866,
+          "params": 31
+        },
+        {
+          "method": "ours_program",
+          "level": "step6",
+          "bytes": 90,
+          "iou": 0.9846795044958129,
+          "params": 36
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 90,
+          "iou": 0.9857980858289596,
+          "params": 36
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 115,
+          "iou": 0.9857980858289596
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 159,
+          "iou": 0.9857980858289596
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 610,
+          "iou": 0.985836677987033
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 33,
+          "iou": 0.3347120585427935
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 64,
+          "iou": 0.6236237596846541
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 145,
+          "iou": 0.7831249210559555
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 1768,
+          "iou": 0.08052363193545932
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 6950,
+          "iou": 0.7221515817053905
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 30821,
+          "iou": 0.9190882533825339
+        }
+      ],
+      "program": "{\"name\":\"chair\",\"root\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"box\",\"dims\":[0.7802734375,0.08795166015625,0.74853515625],\"pos\":[-6.80088996887207e-05,-0.145751953125,-0.00058746337890625],\"rot\":null,\"axis\":1,\"name\":\"box5\"},\"b\":{\"type\":\"prim\",\"kind\":\"round_box\",\"dims\":[0.82568359375,0.787109375,0.06146240234375,0.02362060546875],\"pos\":[0.00016987323760986328,0.263671875,-0.428955078125],\"rot\":[0.0005106925964355469,0.2279052734375,1.572265625],\"axis\":1,\"name\":\"round_box6\"},\"name\":\"union4\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.03619384765625,0.6845703125],\"pos\":[0.33544921875,-0.5341796875,-0.3193359375],\"rot\":null,\"axis\":1,\"name\":\"capsule7\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.03619384765625,0.71533203125],\"pos\":[0.33544921875,-0.55224609375,0.319091796875],\"rot\":null,\"axis\":1,\"name\":\"cylinder8\"},\"name\":\"union2\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.036224365234375,0.73486328125],\"pos\":[-0.33544921875,-0.53369140625,-0.319091796875],\"rot\":null,\"axis\":1,\"name\":\"cylinder9\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.0362548828125,0.70703125],\"pos\":[-0.33544921875,-0.52197265625,0.319091796875],\"rot\":null,\"axis\":1,\"name\":\"capsule10\"},\"name\":\"union0\"}}",
+      "nso_bytes": 90,
+      "params": 36,
+      "iou_program": 0.9857980858289596,
+      "chamfer_program": 0.006533822282817239,
+      "iou_field": 0.9476347552290276,
+      "history": [
+        "step 0: union box (+6 params, loss 0.03340, score 0.02546)",
+        "step 1: union round_box (+10 params, loss 0.01123, score 0.02164)",
+        "step 2: union capsule (+5 params, loss 0.00860, score 0.00240)",
+        "step 3: union cylinder (+5 params, loss 0.00601, score 0.00236)",
+        "step 4: union cylinder (+5 params, loss 0.00342, score 0.00236)",
+        "step 5: union capsule (+5 params, loss 0.00089, score 0.00230)",
+        "step 6: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 571.0,
+        "search": 54.0,
+        "total": 634.0
+      }
+    },
+    {
+      "shape": "chair",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.969279623220466
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9450112580917535
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9576427255985267
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 20,
+          "iou": 0.5038759689922481,
+          "params": 6
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 42,
+          "iou": 0.8579170255526845,
+          "params": 16
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 54,
+          "iou": 0.8876013489273158,
+          "params": 21
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 66,
+          "iou": 0.9195377548090726,
+          "params": 26
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 78,
+          "iou": 0.9505849422234982,
+          "params": 31
+        },
+        {
+          "method": "ours_program",
+          "level": "step6",
+          "bytes": 90,
+          "iou": 0.9803893449969526,
+          "params": 36
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 90,
+          "iou": 0.983277111892629,
+          "params": 36
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 115,
+          "iou": 0.983277111892629
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 277,
+          "iou": 0.983277111892629
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 671,
+          "iou": 0.9834912431811657
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 29,
+          "iou": 0.16252821670428894
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 72,
+          "iou": 0.593202448807262
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 98,
+          "iou": 0.7983973986761119
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 340,
+          "iou": 0.0765862761986793
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 7898,
+          "iou": 0.833547466095646
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 29463,
+          "iou": 0.9430320824978516
+        }
+      ],
+      "program": "{\"name\":\"chair\",\"root\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"box\",\"dims\":[0.8125,0.075439453125,0.83740234375],\"pos\":[0.0005846023559570312,-0.12310791015625,-0.000583648681640625],\"rot\":null,\"axis\":1,\"name\":\"box5\"},\"b\":{\"type\":\"prim\",\"kind\":\"round_box\",\"dims\":[0.6884765625,0.81787109375,0.07342529296875,0.027801513671875],\"pos\":[0.0005054473876953125,0.2099609375,-0.4521484375],\"rot\":[0.0004394054412841797,0.23046875,1.572265625],\"axis\":1,\"name\":\"round_box6\"},\"name\":\"union4\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.03936767578125,0.73583984375],\"pos\":[-0.345947265625,-0.5087890625,0.359375],\"rot\":null,\"axis\":1,\"name\":\"capsule7\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.039306640625,0.70361328125],\"pos\":[0.345947265625,-0.5224609375,-0.359375],\"rot\":null,\"axis\":1,\"name\":\"capsule8\"},\"name\":\"union2\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.039337158203125,0.7509765625],\"pos\":[-0.345947265625,-0.525390625,-0.359130859375],\"rot\":null,\"axis\":1,\"name\":\"cylinder9\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.039306640625,0.7421875],\"pos\":[0.34619140625,-0.52783203125,0.359375],\"rot\":null,\"axis\":1,\"name\":\"cylinder10\"},\"name\":\"union0\"}}",
+      "nso_bytes": 90,
+      "params": 36,
+      "iou_program": 0.983277111892629,
+      "chamfer_program": 0.006554920563875261,
+      "iou_field": 0.969279623220466,
+      "history": [
+        "step 0: union box (+6 params, loss 0.03121, score 0.02771)",
+        "step 1: union round_box (+10 params, loss 0.01247, score 0.01820)",
+        "step 2: union capsule (+5 params, loss 0.00941, score 0.00283)",
+        "step 3: union capsule (+5 params, loss 0.00653, score 0.00265)",
+        "step 4: union cylinder (+5 params, loss 0.00373, score 0.00257)",
+        "step 5: union cylinder (+5 params, loss 0.00095, score 0.00255)",
+        "step 6: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 570.2,
+        "search": 52.4,
+        "total": 631.6
+      }
+    },
+    {
+      "shape": "table",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9637228141234481
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9381280505311513
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9516794514179452
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 22,
+          "iou": 0.8738943342098972,
+          "params": 7
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 34,
+          "iou": 0.9012102196324518,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 46,
+          "iou": 0.9287315105333931,
+          "params": 17
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 58,
+          "iou": 0.9563125653668011,
+          "params": 22
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 70,
+          "iou": 0.9838637382339758,
+          "params": 27
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 61,
+          "iou": 0.9787486996581959,
+          "params": 23
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 86,
+          "iou": 0.9787486996581959
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 537,
+          "iou": 0.9787486996581959
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 1432,
+          "iou": 0.9787196100576592
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 26,
+          "iou": 0.3161534661616993
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 48,
+          "iou": 0.710299979022446
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 55,
+          "iou": 0.8454804560260586
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 1080,
+          "iou": 0.0025276841598459317
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 7249,
+          "iou": 0.8407930309402223
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 29582,
+          "iou": 0.967569193742479
+        }
+      ],
+      "program": "{\"name\":\"table\",\"root\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"round_box\",\"dims\":[1.4541015625,0.0841064453125,1.001953125,0.03631591796875],\"pos\":[-4.369020462036133e-05,0.10577392578125,4.088878631591797e-05],\"rot\":null,\"axis\":1,\"name\":\"round_box3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.035736083984375,0.97705078125],\"pos\":[0.6591796875,-0.40771484375,0.43310546875],\"rot\":null,\"axis\":1,\"name\":\"cylinder4\"},\"name\":\"union2\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.035888671875,0.931640625],\"pos\":[-0.6591796875,-0.4072265625,0.433349609375],\"rot\":null,\"axis\":1,\"name\":\"capsule5\"},\"name\":\"union1\"},\"b\":{\"type\":\"mirror\",\"axis\":0,\"offset\":-0.00010281801223754883,\"child\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.03570556640625,0.94140625],\"pos\":[0.6591796875,-0.404296875,-0.43359375],\"rot\":null,\"axis\":1,\"name\":\"capsule7\"},\"name\":\"mirror_x6\"},\"name\":\"union0\"}}",
+      "nso_bytes": 61,
+      "params": 23,
+      "iou_program": 0.9787486996581959,
+      "chamfer_program": 0.007185637152709336,
+      "iou_field": 0.9637228141234481,
+      "history": [
+        "step 0: union round_box (+7 params, loss 0.01294, score 0.04663)",
+        "step 1: union cylinder (+5 params, loss 0.00983, score 0.00286)",
+        "step 2: union capsule (+5 params, loss 0.00677, score 0.00283)",
+        "step 3: union capsule (+5 params, loss 0.00372, score 0.00282)",
+        "step 4: union capsule (+5 params, loss 0.00088, score 0.00262)",
+        "step 5: best gain does not pay for its parameters; stop",
+        "symmetry: mirror across x",
+        "symmetry: 4 parameters saved (loss 0.00086 -> 0.00086)"
+      ],
+      "seconds": {
+        "field": 567.2,
+        "search": 42.5,
+        "total": 614.6
+      }
+    },
+    {
+      "shape": "table",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9414044943820224
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9078214567089571
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9259064780013265
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 22,
+          "iou": 0.8386271087841769,
+          "params": 7
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 34,
+          "iou": 0.871011757874873,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 46,
+          "iou": 0.9001446340757883,
+          "params": 17
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 58,
+          "iou": 0.9308237735631522,
+          "params": 22
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 70,
+          "iou": 0.9608834257158448,
+          "params": 27
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 70,
+          "iou": 0.9609121456675953,
+          "params": 27
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 106,
+          "iou": 0.9609121456675953
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 762,
+          "iou": 0.9609121456675953
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 1752,
+          "iou": 0.9599219668933069
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 18,
+          "iou": 0.0
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 57,
+          "iou": 0.5374282008523253
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 88,
+          "iou": 0.6582160354615444
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 8,
+          "iou": 0.0
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 8629,
+          "iou": 0.627769056340485
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 37156,
+          "iou": 0.9630787037037037
+        }
+      ],
+      "program": "{\"name\":\"table\",\"root\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"round_box\",\"dims\":[1.509765625,0.06768798828125,1.185546875,0.042144775390625],\"pos\":[0.0001271963119506836,0.1358642578125,0.0003192424774169922],\"rot\":null,\"axis\":1,\"name\":\"round_box4\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.039947509765625,1.005859375],\"pos\":[-0.67626953125,-0.395751953125,0.5146484375],\"rot\":null,\"axis\":1,\"name\":\"cylinder5\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.04010009765625,0.994140625],\"pos\":[0.67626953125,-0.3984375,-0.5146484375],\"rot\":null,\"axis\":1,\"name\":\"cylinder6\"},\"name\":\"union2\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.04010009765625,0.95458984375],\"pos\":[-0.67626953125,-0.393310546875,-0.5146484375],\"rot\":null,\"axis\":1,\"name\":\"capsule7\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.04010009765625,0.95361328125],\"pos\":[0.67626953125,-0.3916015625,0.5146484375],\"rot\":null,\"axis\":1,\"name\":\"capsule8\"},\"name\":\"union0\"}}",
+      "nso_bytes": 70,
+      "params": 27,
+      "iou_program": 0.9609121456675953,
+      "chamfer_program": 0.007819689920831447,
+      "iou_field": 0.9414044943820224,
+      "history": [
+        "step 0: union round_box (+7 params, loss 0.01259, score 0.04718)",
+        "step 1: union cylinder (+5 params, loss 0.00954, score 0.00281)",
+        "step 2: union cylinder (+5 params, loss 0.00651, score 0.00279)",
+        "step 3: union capsule (+5 params, loss 0.00355, score 0.00272)",
+        "step 4: union capsule (+5 params, loss 0.00082, score 0.00250)",
+        "step 5: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 575.6,
+        "search": 38.8,
+        "total": 619.9
+      }
+    },
+    {
+      "shape": "lamp",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9330967263481301
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9131946273373716
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9256849677351106
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.47738693467336685,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 46,
+          "iou": 0.8735602094240837,
+          "params": 17
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 58,
+          "iou": 0.9587485267330976,
+          "params": 22
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 58,
+          "iou": 0.9370673379483953,
+          "params": 22
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 220,
+          "iou": 0.9370673379483953
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 341,
+          "iou": 0.9370673379483953
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 455,
+          "iou": 0.9370673379483953
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 33,
+          "iou": 0.14528650646950092
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 129,
+          "iou": 0.47490721316766177
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 367,
+          "iou": 0.7894150417827298
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 720,
+          "iou": 0.0034334763948497852
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 8037,
+          "iou": 0.36993786158131564
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 46272,
+          "iou": 0.9118433722049856
+        }
+      ],
+      "program": "{\"name\":\"lamp\",\"root\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.47216796875,0.293701171875,0.452392578125],\"pos\":[-4.595518112182617e-05,0.67138671875,-2.5510787963867188e-05],\"rot\":null,\"axis\":1,\"name\":\"cone3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.489013671875,0.213623046875,0.697265625],\"pos\":[5.233287811279297e-05,0.6630859375,-2.8312206268310547e-05],\"rot\":null,\"axis\":1,\"name\":\"cone4\"},\"name\":\"diff2\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.312255859375,0.07989501953125],\"pos\":[-0.0002830028533935547,-0.85986328125,-0.00024247169494628906],\"rot\":null,\"axis\":1,\"name\":\"cylinder5\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.032958984375,1.48046875],\"pos\":[-1.3053417205810547e-05,-0.09344482421875,-6.4373016357421875e-06],\"rot\":null,\"axis\":1,\"name\":\"capsule6\"},\"name\":\"union0\"}}",
+      "nso_bytes": 58,
+      "params": 22,
+      "iou_program": 0.9370673379483953,
+      "chamfer_program": 0.006533576553989844,
+      "iou_field": 0.9330967263481301,
+      "history": [
+        "step 0: union node (+12 params, loss 0.01906, score 0.03843)",
+        "step 1: union cylinder (+5 params, loss 0.00578, score 0.01293)",
+        "step 2: union capsule (+5 params, loss 0.00080, score 0.00465)",
+        "step 3: no residual regions left"
+      ],
+      "seconds": {
+        "field": 542.1,
+        "search": 45.9,
+        "total": 594.3
+      }
+    },
+    {
+      "shape": "lamp",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9639268734989952
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9273764626245043
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9511754950736514
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.4645491198741272,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 46,
+          "iou": 0.931885197562414,
+          "params": 17
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 70,
+          "iou": 0.9891613536047081,
+          "params": 27
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 58,
+          "iou": 0.9908162263038994,
+          "params": 22
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 247,
+          "iou": 0.9908162263038994
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 367,
+          "iou": 0.9908162263038994
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 536,
+          "iou": 0.9908162263038994
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 25,
+          "iou": 0.21884082749187894
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 136,
+          "iou": 0.4433130699088146
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 420,
+          "iou": 0.7365548242093434
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 1417,
+          "iou": 0.14701830348356623
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 7603,
+          "iou": 0.37654928192012593
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 47015,
+          "iou": 0.882197285245259
+        }
+      ],
+      "program": "{\"name\":\"lamp\",\"root\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.50244140625,0.2235107421875,0.476318359375],\"pos\":[-3.081560134887695e-05,0.6611328125,-4.297494888305664e-05],\"rot\":null,\"axis\":1,\"name\":\"cone3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.544921875,0.146240234375,0.6796875],\"pos\":[2.6047229766845703e-05,0.630859375,-8.64267349243164e-06],\"rot\":null,\"axis\":1,\"name\":\"cone4\"},\"name\":\"diff2\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.32421875,0.097900390625],\"pos\":[-0.0004324913024902344,-0.85107421875,-0.00019228458404541016],\"rot\":null,\"axis\":1,\"name\":\"cylinder5\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.0265045166015625,1.4755859375],\"pos\":[-0.00013494491577148438,-0.077880859375,-0.0001633167266845703],\"rot\":null,\"axis\":1,\"name\":\"cylinder6\"},\"name\":\"union0\"}}",
+      "nso_bytes": 58,
+      "params": 22,
+      "iou_program": 0.9908162263038994,
+      "chamfer_program": 0.006721242027459232,
+      "iou_field": 0.9639268734989952,
+      "history": [
+        "step 0: union node (+12 params, loss 0.01893, score 0.03873)",
+        "step 1: union cylinder (+5 params, loss 0.00450, score 0.01408)",
+        "step 2: union node (+10 params, loss 0.00079, score 0.00326)",
+        "step 3: best gain does not pay for its parameters; stop",
+        "prune: removed a diff step (loss 0.00076 -> 0.00076)"
+      ],
+      "seconds": {
+        "field": 509.3,
+        "search": 71.7,
+        "total": 586.7
+      }
+    },
+    {
+      "shape": "vase",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9928033171083469
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.988520059307029
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9910803060651037
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.3831786222354133,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 60,
+          "iou": 0.5178590090456229,
+          "params": 23
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 74,
+          "iou": 0.7567260300979168,
+          "params": 29
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 86,
+          "iou": 0.910574399251226,
+          "params": 34
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 114,
+          "iou": 0.9839165008512258,
+          "params": 46
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 100,
+          "iou": 0.9940168222678267,
+          "params": 40
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 614,
+          "iou": 0.9939156574269445
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 861,
+          "iou": 0.993532676243605
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 1239,
+          "iou": 0.9927467129027597
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 72,
+          "iou": 0.7471755648870226
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 228,
+          "iou": 0.8470757814376851
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 585,
+          "iou": 0.9351382615401564
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 4270,
+          "iou": 0.8796106557377049
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 18565,
+          "iou": 0.9569119254443997
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 73135,
+          "iou": 0.9895668441502374
+        }
+      ],
+      "program": "{\"name\":\"vase\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.5,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.66357421875,0.121826171875,1.19921875],\"pos\":[1.8596649169921875e-05,-0.046417236328125,2.086162567138672e-06],\"rot\":null,\"axis\":1,\"name\":\"cone5\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.2310791015625,0.1448974609375],\"pos\":[0.0017910003662109375,-0.7861328125,0.0006165504455566406],\"rot\":null,\"axis\":1,\"name\":\"cylinder6\"},\"name\":\"sunion4\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.225341796875,0.1309814453125],\"pos\":[-0.0008740425109863281,0.45703125,-0.000885009765625],\"rot\":null,\"axis\":1,\"name\":\"cylinder7\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.1719970703125,0.4462890625],\"pos\":[-1.1622905731201172e-05,-0.59716796875,-2.300739288330078e-05],\"rot\":null,\"axis\":1,\"name\":\"cylinder8\"},\"name\":\"diff2\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.1717529296875,0.1724853515625,1.2275390625],\"pos\":[1.7821788787841797e-05,0.0010242462158203125,5.960464477539062e-07],\"rot\":null,\"axis\":1,\"name\":\"cone9\"},\"name\":\"diff1\"},\"b\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.9873046875,0.8251953125,0.7421875],\"pos\":[-0.00019562244415283203,-0.6806640625,-0.0138092041015625],\"rot\":null,\"axis\":1,\"name\":\"cone11\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.26318359375,0.66943359375,0.76171875],\"pos\":[-1.8596649169921875e-05,-0.51904296875,1.4066696166992188e-05],\"rot\":null,\"axis\":1,\"name\":\"cone12\"},\"name\":\"diff10\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 100,
+      "params": 40,
+      "iou_program": 0.9940168222678267,
+      "chamfer_program": 0.008422654101662673,
+      "iou_field": 0.9928033171083469,
+      "history": [
+        "step 0: union node (+12 params, loss 0.02502, score 0.03388)",
+        "step 1: union smooth node (+11 params, loss 0.01543, score 0.00528)",
+        "step 2: diff cone (+6 params, loss 0.00952, score 0.00147)",
+        "step 3: union cylinder (before cuts) (+5 params, loss 0.00451, score 0.00127)",
+        "step 4: diff node (+12 params, loss 0.00171, score 0.00102)",
+        "step 5: best gain does not pay for its parameters; stop",
+        "prune: removed a diff step (loss 0.00097 -> 0.00092)"
+      ],
+      "seconds": {
+        "field": 536.9,
+        "search": 117.7,
+        "total": 664.1
+      }
+    },
+    {
+      "shape": "vase",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.993482903255996
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9888304694600403
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9919409684439608
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.6332262228832823,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 62,
+          "iou": 0.7914387472950228,
+          "params": 24
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 90,
+          "iou": 0.8374685310443144,
+          "params": 36
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 104,
+          "iou": 0.9496002780674313,
+          "params": 42
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 116,
+          "iou": 0.9717927147303778,
+          "params": 47
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 74,
+          "iou": 0.9795844304908514,
+          "params": 29
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 995,
+          "iou": 0.9796934607204348
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 1533,
+          "iou": 0.9808387380083773
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 1951,
+          "iou": 0.9823440290485581
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 74,
+          "iou": 0.7258761123510826
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 187,
+          "iou": 0.8208628345133805
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 570,
+          "iou": 0.9313400857031554
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 4548,
+          "iou": 0.8344375834445928
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 18203,
+          "iou": 0.9344120220786214
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 73099,
+          "iou": 0.9931412894375857
+        }
+      ],
+      "program": "{\"name\":\"vase\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.1234130859375,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.286376953125,0.1993408203125,1.6005859375],\"pos\":[2.7239322662353516e-05,-0.0989990234375,-2.8431415557861328e-05],\"rot\":null,\"axis\":1,\"name\":\"cone4\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.658203125,0.2379150390625,0.67529296875],\"pos\":[9.715557098388672e-06,-0.309326171875,2.384185791015625e-07],\"rot\":null,\"axis\":1,\"name\":\"cone5\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.160400390625,0.1602783203125,1.638671875],\"pos\":[-2.8014183044433594e-05,-0.0012331008911132812,1.0967254638671875e-05],\"rot\":null,\"axis\":1,\"name\":\"cone6\"},\"name\":\"diff2\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.30078125,0.06365966796875],\"pos\":[0.00019299983978271484,-0.7060546875,0.0001544952392578125],\"rot\":null,\"axis\":1,\"name\":\"torus7\"},\"name\":\"sunion1\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.7666015625,0.34619140625],\"pos\":[-0.00042247772216796875,-0.72412109375,-0.0004639625549316406],\"rot\":null,\"axis\":1,\"name\":\"torus8\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 74,
+      "params": 29,
+      "iou_program": 0.9795844304908514,
+      "chamfer_program": 0.008709470763281667,
+      "iou_field": 0.993482903255996,
+      "history": [
+        "step 0: union node (+12 params, loss 0.02225, score 0.03582)",
+        "step 1: union node (before cuts) (+12 params, loss 0.00753, score 0.00976)",
+        "step 2: diff node (+12 params, loss 0.00549, score 0.00105)",
+        "step 3: union smooth torus (+6 params, loss 0.00277, score 0.00065)",
+        "step 4: diff torus (+5 params, loss 0.00221, score 0.00007)",
+        "step 5: best gain does not pay for its parameters; stop",
+        "prune: removed a diff step (loss 0.00162 -> 0.00170)",
+        "prune: removed a diff step (loss 0.00170 -> 0.00168)"
+      ],
+      "seconds": {
+        "field": 543.9,
+        "search": 121.0,
+        "total": 676.8
+      }
+    },
+    {
+      "shape": "mug",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9740937449265951
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9386364672105
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9603639622251327
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 30,
+          "iou": 0.9461563716523615,
+          "params": 10
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 42,
+          "iou": 0.9810984475399841,
+          "params": 15
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 42,
+          "iou": 0.9810984475399841,
+          "params": 15
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 67,
+          "iou": 0.9810984475399841
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 155,
+          "iou": 0.9810984475399841
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 226,
+          "iou": 0.9810984475399841
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 29,
+          "iou": 0.050433766350519174
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 138,
+          "iou": 0.5423134204865133
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 232,
+          "iou": 0.8129910948140388
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 1090,
+          "iou": 0.049683072334079044
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 13199,
+          "iou": 0.48221919264274327
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 61366,
+          "iou": 0.974407296247179
+        }
+      ],
+      "program": "{\"name\":\"mug\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.41259765625,1.0478515625],\"pos\":[-0.1500244140625,-0.375732421875,-6.461143493652344e-05],\"rot\":null,\"axis\":1,\"name\":\"cylinder2\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.2215576171875,0.05230712890625],\"pos\":[0.263671875,-0.375244140625,-1.043081283569336e-05],\"rot\":null,\"axis\":2,\"name\":\"torus3\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.361083984375,1.0615234375],\"pos\":[-0.1500244140625,-0.317626953125,-2.0384788513183594e-05],\"rot\":null,\"axis\":1,\"name\":\"cylinder4\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 42,
+      "params": 15,
+      "iou_program": 0.9810984475399841,
+      "chamfer_program": 0.00880912817174799,
+      "iou_field": 0.9740937449265951,
+      "history": [
+        "step 0: union node (+10 params, loss 0.00284, score 0.05641)",
+        "step 1: union torus (before cuts) (+5 params, loss 0.00105, score 0.00157)",
+        "step 2: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 437.2,
+        "search": 31.3,
+        "total": 475.0
+      }
+    },
+    {
+      "shape": "mug",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9740754593482631
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9246514589824649
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9513129355300198
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 30,
+          "iou": 0.9453284567520068,
+          "params": 10
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 42,
+          "iou": 0.9913314017004703,
+          "params": 15
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 42,
+          "iou": 0.9949175889421935,
+          "params": 15
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 67,
+          "iou": 0.9949175889421935
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 67,
+          "iou": 0.9949175889421935
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 223,
+          "iou": 0.9949175889421935
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 18,
+          "iou": 0.0
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 139,
+          "iou": 0.4756454707644663
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 285,
+          "iou": 0.7418350894296749
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 1694,
+          "iou": 0.012658528475751675
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 12539,
+          "iou": 0.2686672967863894
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 69970,
+          "iou": 0.9599492015709884
+        }
+      ],
+      "program": "{\"name\":\"mug\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.424560546875,1.1826171875],\"pos\":[-0.1500244140625,-0.30810546875,-3.552436828613281e-05],\"rot\":null,\"axis\":1,\"name\":\"cylinder2\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.234130859375,0.056365966796875],\"pos\":[0.275146484375,-0.30810546875,-5.1021575927734375e-05],\"rot\":null,\"axis\":2,\"name\":\"torus3\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.381591796875,1.1923828125],\"pos\":[-0.14990234375,-0.260498046875,-7.402896881103516e-05],\"rot\":null,\"axis\":1,\"name\":\"cylinder4\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 42,
+      "params": 15,
+      "iou_program": 0.9949175889421935,
+      "chamfer_program": 0.009520448526473782,
+      "iou_field": 0.9740754593482631,
+      "history": [
+        "step 0: union node (+10 params, loss 0.00285, score 0.05594)",
+        "step 1: union torus (before cuts) (+5 params, loss 0.00105, score 0.00158)",
+        "step 2: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 431.6,
+        "search": 34.4,
+        "total": 472.6
+      }
+    },
+    {
+      "shape": "bracket",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9854228495897449
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.97085822888588
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9805345222676098
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.4858813932904077,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 48,
+          "iou": 0.7990083825290447,
+          "params": 18
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 64,
+          "iou": 0.8469770793671281,
+          "params": 25
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 78,
+          "iou": 0.9470757108022726,
+          "params": 31
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 90,
+          "iou": 0.9548366005158072,
+          "params": 36
+        },
+        {
+          "method": "ours_program",
+          "level": "step6",
+          "bytes": 102,
+          "iou": 0.9622040517451794,
+          "params": 41
+        },
+        {
+          "method": "ours_program",
+          "level": "step7",
+          "bytes": 114,
+          "iou": 0.9681781336739456,
+          "params": 46
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 105,
+          "iou": 0.970356315607905,
+          "params": 42
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 512,
+          "iou": 0.9773747264567338
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 1006,
+          "iou": 0.978338546753873
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 1419,
+          "iou": 0.9792499288533637
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 47,
+          "iou": 0.5983591777857915
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 78,
+          "iou": 0.7915830365814179
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 152,
+          "iou": 0.8801921884686918
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 2794,
+          "iou": 0.7419088771528111
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 10462,
+          "iou": 0.941459841326993
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 38534,
+          "iou": 0.9812078861991514
+        }
+      ],
+      "program": "{\"name\":\"bracket\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.6611328125,0.64794921875,0.8193359375],\"pos\":[-0.002300262451171875,-0.279296875,-0.040252685546875],\"rot\":null,\"axis\":2,\"name\":\"cone6\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[1.0048828125,0.8056640625,0.88232421875],\"pos\":[0.002941131591796875,-0.262939453125,0.1275634765625],\"rot\":null,\"axis\":2,\"name\":\"cone7\"},\"name\":\"diff5\"},\"b\":{\"type\":\"prim\",\"kind\":\"box\",\"dims\":[1.2509765625,0.13623046875,0.822265625],\"pos\":[-1.609325408935547e-05,-0.83203125,0.03863525390625],\"rot\":null,\"axis\":1,\"name\":\"box8\"},\"name\":\"union4\"},\"b\":{\"type\":\"prim\",\"kind\":\"round_box\",\"dims\":[1.30859375,0.224365234375,0.205322265625,0.0357666015625],\"pos\":[0.0002409219741821289,-0.81689453125,-0.376220703125],\"rot\":null,\"axis\":1,\"name\":\"round_box9\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"box\",\"dims\":[1.369140625,0.5244140625,0.55126953125],\"pos\":[-0.0209503173828125,0.270751953125,-0.390380859375],\"rot\":null,\"axis\":1,\"name\":\"box10\"},\"name\":\"diff2\"},\"b\":{\"type\":\"mirror\",\"axis\":0,\"offset\":9.119510650634766e-05,\"child\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.07421875,0.200927734375],\"pos\":[0.313232421875,-0.8271484375,0.1123046875],\"rot\":null,\"axis\":1,\"name\":\"cylinder12\"},\"name\":\"mirror_x11\"},\"name\":\"diff1\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.0020008087158203125,0.07745361328125],\"pos\":[-0.0014562606811523438,-0.311767578125,-0.382568359375],\"rot\":null,\"axis\":2,\"name\":\"torus13\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 105,
+      "params": 42,
+      "iou_program": 0.970356315607905,
+      "chamfer_program": 0.009090829620402727,
+      "iou_field": 0.9854228495897449,
+      "history": [
+        "step 0: union node (+12 params, loss 0.01976, score 0.03681)",
+        "step 1: union box (+6 params, loss 0.00588, score 0.00921)",
+        "step 2: union round_box (+7 params, loss 0.00368, score 0.00121)",
+        "step 3: diff box (+6 params, loss 0.00265, score 0.00071)",
+        "step 4: diff cylinder (+5 params, loss 0.00238, score 0.00004)",
+        "step 5: diff cylinder (+5 params, loss 0.00212, score 0.00004)",
+        "step 6: diff torus (+5 params, loss 0.00188, score 0.00002)",
+        "step 7: best gain does not pay for its parameters; stop",
+        "symmetry: mirror across x",
+        "symmetry: 4 parameters saved (loss 0.00177 -> 0.00176)"
+      ],
+      "seconds": {
+        "field": 430.5,
+        "search": 115.2,
+        "total": 555.2
+      }
+    },
+    {
+      "shape": "bracket",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9640756106345797
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9375931421035278
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9489924349819155
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.4518395997399626,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 50,
+          "iou": 0.8318294439642754,
+          "params": 19
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 64,
+          "iou": 0.9137456828885401,
+          "params": 25
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 76,
+          "iou": 0.9333952399730324,
+          "params": 30
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 86,
+          "iou": 0.9376544625340772,
+          "params": 34
+        },
+        {
+          "method": "ours_program",
+          "level": "step6",
+          "bytes": 98,
+          "iou": 0.9565668890677328,
+          "params": 39
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 98,
+          "iou": 0.9567982797036115,
+          "params": 39
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 642,
+          "iou": 0.9699530391870739
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 1044,
+          "iou": 0.9685680869727015
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 1306,
+          "iou": 0.9674712414389255
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 54,
+          "iou": 0.6512638048149346
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 91,
+          "iou": 0.7260475073911714
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 129,
+          "iou": 0.9172417216899171
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 2574,
+          "iou": 0.6335984409564943
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 10839,
+          "iou": 0.9034544554852687
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 41710,
+          "iou": 0.9829720946472216
+        }
+      ],
+      "program": "{\"name\":\"bracket\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.07818603515625,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.82177734375,0.21240234375,0.90966796875],\"pos\":[-0.04388427734375,-0.445068359375,0.032928466796875],\"rot\":null,\"axis\":1,\"name\":\"cone6\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[1.0078125,0.7998046875,0.95458984375],\"pos\":[-0.0266265869140625,-0.3115234375,0.090087890625],\"rot\":null,\"axis\":1,\"name\":\"cone7\"},\"name\":\"diff5\"},\"b\":{\"type\":\"prim\",\"kind\":\"box\",\"dims\":[1.30078125,0.95068359375,0.111328125],\"pos\":[0.00010216236114501953,-0.42236328125,-0.43896484375],\"rot\":null,\"axis\":1,\"name\":\"box8\"},\"name\":\"sunion4\"},\"b\":{\"type\":\"prim\",\"kind\":\"box\",\"dims\":[1.5458984375,0.529296875,0.472900390625],\"pos\":[-0.0477294921875,-0.83935546875,0.73046875],\"rot\":null,\"axis\":1,\"name\":\"box9\"},\"name\":\"diff3\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.265869140625,1.2470703125],\"pos\":[-0.06158447265625,-0.8505859375,-0.77685546875],\"rot\":null,\"axis\":0,\"name\":\"capsule10\"},\"name\":\"diff2\"},\"b\":{\"type\":\"prim\",\"kind\":\"sphere\",\"dims\":[0.084228515625],\"pos\":[0.0010328292846679688,-0.2783203125,-0.4423828125],\"rot\":null,\"axis\":1,\"name\":\"sphere11\"},\"name\":\"diff1\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.2744140625,0.734375],\"pos\":[-0.92236328125,-0.84521484375,0.0594482421875],\"rot\":null,\"axis\":2,\"name\":\"capsule12\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 98,
+      "params": 39,
+      "iou_program": 0.9567982797036115,
+      "chamfer_program": 0.009772285697121153,
+      "iou_field": 0.9640756106345797,
+      "history": [
+        "step 0: union node (+12 params, loss 0.01901, score 0.03736)",
+        "step 1: union smooth box (+7 params, loss 0.00379, score 0.00934)",
+        "step 2: diff box (+6 params, loss 0.00297, score 0.00042)",
+        "step 3: diff capsule (+5 params, loss 0.00258, score 0.00008)",
+        "step 4: diff sphere (+4 params, loss 0.00230, score 0.00004)",
+        "step 5: diff capsule (+5 params, loss 0.00199, score 0.00002)",
+        "step 6: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 433.4,
+        "search": 85.5,
+        "total": 528.1
+      }
+    },
+    {
+      "shape": "blob",
+      "seed": 11,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9982144124761785
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.998034430230463
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.998056418459657
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 24,
+          "iou": 0.7484653270092333,
+          "params": 8
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 36,
+          "iou": 0.8055559818893409,
+          "params": 13
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 46,
+          "iou": 0.8535134005537851,
+          "params": 17
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 60,
+          "iou": 0.9345761575662778,
+          "params": 23
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 74,
+          "iou": 0.9573769615312642,
+          "params": 29
+        },
+        {
+          "method": "ours_program",
+          "level": "step6",
+          "bytes": 92,
+          "iou": 0.9720319727120135,
+          "params": 37
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 92,
+          "iou": 0.9773207920684974,
+          "params": 37
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 1888,
+          "iou": 0.9798945411782558
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 3462,
+          "iou": 0.9846396347429068
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 4421,
+          "iou": 0.9895588235294117
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 89,
+          "iou": 0.8338378367433714
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 306,
+          "iou": 0.9140580950988786
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 1014,
+          "iou": 0.9601904903638664
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 3882,
+          "iou": 0.9473552008649452
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 15759,
+          "iou": 0.9862748096606115
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 61004,
+          "iou": 0.995799833959626
+        }
+      ],
+      "program": "{\"name\":\"blob\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.217041015625,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.365966796875,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.35595703125,\"a\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.3095703125,0.845703125],\"pos\":[-0.111328125,0.191650390625,-0.064697265625],\"rot\":[1.4892578125,-0.7080078125,2.51171875],\"axis\":1,\"name\":\"capsule5\"},\"b\":{\"type\":\"prim\",\"kind\":\"sphere\",\"dims\":[0.2403564453125],\"pos\":[-0.343017578125,0.3974609375,0.10333251953125],\"rot\":null,\"axis\":1,\"name\":\"sphere6\"},\"name\":\"sunion4\"},\"b\":{\"type\":\"prim\",\"kind\":\"sphere\",\"dims\":[0.2230224609375],\"pos\":[-0.1927490234375,-0.327392578125,0.2666015625],\"rot\":null,\"axis\":1,\"name\":\"sphere7\"},\"name\":\"union3\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.0197906494140625,0.2744140625],\"pos\":[-0.0220794677734375,0.10693359375,-0.444580078125],\"rot\":null,\"axis\":2,\"name\":\"torus8\"},\"name\":\"sunion2\"},\"b\":{\"type\":\"prim\",\"kind\":\"torus\",\"dims\":[0.00970458984375,0.3134765625],\"pos\":[-0.15185546875,-0.1129150390625,0.1815185546875],\"rot\":null,\"axis\":0,\"name\":\"torus9\"},\"name\":\"sunion1\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.5751953125,0.958984375],\"pos\":[0.50927734375,0.7421875,0.00028824806213378906],\"rot\":[1.955078125,-1.1240234375,-1.2099609375],\"axis\":1,\"name\":\"cylinder10\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 92,
+      "params": 37,
+      "iou_program": 0.9773207920684974,
+      "chamfer_program": 0.009021623822214426,
+      "iou_field": 0.9982144124761785,
+      "history": [
+        "step 0: union capsule (+8 params, loss 0.02859, score 0.03199)",
+        "step 1: union smooth sphere (+5 params, loss 0.02256, score 0.00497)",
+        "step 2: union sphere (+4 params, loss 0.01600, score 0.00456)",
+        "step 3: union smooth torus (+6 params, loss 0.00681, score 0.00615)",
+        "step 4: union smooth torus (+6 params, loss 0.00466, score 0.00055)",
+        "step 5: diff cylinder (+8 params, loss 0.00328, score 0.00044)",
+        "step 6: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 286.3,
+        "search": 43.4,
+        "total": 333.7
+      }
+    },
+    {
+      "shape": "blob",
+      "seed": 12,
+      "rows": [
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w128",
+          "bytes": 116750,
+          "iou": 0.9983581649845581
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w32",
+          "bytes": 10766,
+          "iou": 0.9982984977787782
+        },
+        {
+          "method": "baseline:neural_fp16",
+          "level": "w64",
+          "bytes": 33806,
+          "iou": 0.9982194038643569
+        },
+        {
+          "method": "ours_program",
+          "level": "step1",
+          "bytes": 34,
+          "iou": 0.1842121540862548,
+          "params": 12
+        },
+        {
+          "method": "ours_program",
+          "level": "step2",
+          "bytes": 52,
+          "iou": 0.5423478331503496,
+          "params": 20
+        },
+        {
+          "method": "ours_program",
+          "level": "step3",
+          "bytes": 78,
+          "iou": 0.5849192951454208,
+          "params": 31
+        },
+        {
+          "method": "ours_program",
+          "level": "step4",
+          "bytes": 96,
+          "iou": 0.8412292247698119,
+          "params": 39
+        },
+        {
+          "method": "ours_program",
+          "level": "step5",
+          "bytes": 124,
+          "iou": 0.8722303547513003,
+          "params": 51
+        },
+        {
+          "method": "ours_program",
+          "level": "final",
+          "bytes": 124,
+          "iou": 0.9082737234609238,
+          "params": 51
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.02",
+          "bytes": 4171,
+          "iou": 0.9573680865414548
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.01",
+          "bytes": 6496,
+          "iou": 0.9779241127033866
+        },
+        {
+          "method": "ours_program+residual",
+          "level": "tau0.005",
+          "bytes": 7608,
+          "iou": 0.983412626131443
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v16",
+          "bytes": 151,
+          "iou": 0.850487072529358
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v32",
+          "bytes": 456,
+          "iou": 0.9270493738157366
+        },
+        {
+          "method": "baseline:voxel_zstd",
+          "level": "v64",
+          "bytes": 1606,
+          "iou": 0.9649812116390823
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m16",
+          "bytes": 5858,
+          "iou": 0.9610536971365056
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m32",
+          "bytes": 22156,
+          "iou": 0.9893724445033025
+        },
+        {
+          "method": "baseline:mesh_quantized",
+          "level": "m64",
+          "bytes": 88026,
+          "iou": 0.9969932281404705
+        }
+      ],
+      "program": "{\"name\":\"blob\",\"root\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":0.5,\"a\":{\"type\":\"op\",\"kind\":\"union\",\"k\":null,\"a\":{\"type\":\"op\",\"kind\":\"diff\",\"k\":null,\"a\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.361572265625,0.484130859375,0.96484375],\"pos\":[-0.1351318359375,0.09368896484375,-0.149658203125],\"rot\":null,\"axis\":0,\"name\":\"cone7\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.71435546875,0.72998046875,1.5732421875],\"pos\":[0.216552734375,0.400634765625,0.287353515625],\"rot\":null,\"axis\":0,\"name\":\"cone8\"},\"name\":\"diff6\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.450439453125,0.488525390625],\"pos\":[-0.197021484375,0.2025146484375,0.108642578125],\"rot\":[2.00390625,-0.2100830078125,-1.6123046875],\"axis\":1,\"name\":\"capsule9\"},\"name\":\"union5\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.17919921875,1.017578125],\"pos\":[0.4814453125,0.03759765625,-0.31982421875],\"rot\":null,\"axis\":1,\"name\":\"cylinder10\"},\"name\":\"sunion4\"},\"b\":{\"type\":\"prim\",\"kind\":\"cylinder\",\"dims\":[0.462646484375,0.72509765625],\"pos\":[0.56640625,0.294921875,0.41748046875],\"rot\":null,\"axis\":1,\"name\":\"cylinder11\"},\"name\":\"diff3\"},\"b\":{\"type\":\"prim\",\"kind\":\"capsule\",\"dims\":[0.369140625,0.611328125],\"pos\":[-0.06951904296875,0.0924072265625,-0.052215576171875],\"rot\":[0.64892578125,0.491943359375,3.15234375],\"axis\":1,\"name\":\"capsule12\"},\"name\":\"union2\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.217041015625,0.43701171875,0.2474365234375],\"pos\":[0.306884765625,0.2919921875,-0.55908203125],\"rot\":null,\"axis\":2,\"name\":\"cone13\"},\"name\":\"union1\"},\"b\":{\"type\":\"prim\",\"kind\":\"cone\",\"dims\":[0.71533203125,0.027374267578125,0.4423828125],\"pos\":[-0.08758544921875,-0.2332763671875,-0.5712890625],\"rot\":null,\"axis\":2,\"name\":\"cone14\"},\"name\":\"diff0\"}}",
+      "nso_bytes": 124,
+      "params": 51,
+      "iou_program": 0.9082737234609238,
+      "chamfer_program": 0.021239805396143608,
+      "iou_field": 0.9983581649845581,
+      "history": [
+        "step 0: union node (+12 params, loss 0.03794, score 0.02431)",
+        "step 1: union capsule (+8 params, loss 0.02298, score 0.01041)",
+        "step 2: union smooth node (+11 params, loss 0.01901, score 0.00184)",
+        "step 3: union capsule (+8 params, loss 0.01304, score 0.00307)",
+        "step 4: union node (+12 params, loss 0.01126, score 0.00008)",
+        "step 5: best gain does not pay for its parameters; stop"
+      ],
+      "seconds": {
+        "field": 291.7,
+        "search": 82.4,
+        "total": 378.8
+      }
+    }
+  ]
+}
