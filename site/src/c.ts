@@ -2,6 +2,7 @@ import "@fontsource/newsreader/400.css";
 import "@fontsource/newsreader/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./styles.css";
+import { mountFactory } from "./factory/panel";
 import { b64url, customise, decode, encode, type Link, MATERIALS, unb64url } from "./link/codec";
 import { enforce } from "./link/constraints";
 import { verify } from "./link/verify";
@@ -110,6 +111,7 @@ async function main(): Promise<void> {
     });
   };
 
+  let refreshFactory = () => {};
   const sync = (changed: boolean) => {
     if (changed) {
       current = customise(original, values, selected);
@@ -124,6 +126,7 @@ async function main(): Promise<void> {
     $("link-size").dataset.bytes = String(bytes.length);
     $("embed-code").textContent =
       `<iframe src="${location.origin}/c#${frag}" width="720" height="560" style="border:0" title="${original.title || "Product configurator"}"></iframe>`;
+    refreshFactory();
     requestDraw();
   };
 
@@ -187,6 +190,7 @@ async function main(): Promise<void> {
   });
 
   new ResizeObserver(requestDraw).observe(canvas);
+  refreshFactory = mountFactory($("factory"), () => ({ link: current, values, selected }));
   sync(false);
 }
 

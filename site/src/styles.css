@@ -517,3 +517,14 @@ pre {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+#factory {
+  margin-top: calc(var(--u) * 4);
+}
+
+#factory .layout {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--grid);
+  border-radius: 6px;
+}

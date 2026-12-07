@@ -60,3 +60,14 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   [1, 1], so one "leg thickness" slider drives all four legs without a new constraint kind.
 - **Extra CLI commands:** `nso link-vectors` (writes `site/public/data/link-vectors.json`),
   `nso link-keygen` and `nso link-sign` for merchants.
+
+## Moonshot: link to factory
+
+- **Flag:** `MOONSHOT` (Vite build-time, default on) controls whether `/c` shows the "Make it" panel;
+  its tests always run. It is on because every acceptance check passes.
+- **Parts and cuts:** primitives under the subtracted side of a difference are reported as cuts
+  (machining), not as parts; mirrors and repeats expand into separate physical copies.
+- **Grain:** panels keep the grain along the sheet's 2440 mm side; rotation is allowed only for grainless
+  materials (laminate, metals, terracotta). Kerf 3 mm.
+- **SVG check in the browser:** the panel parses its own SVG with `DOMParser` and inlines it (a blob
+  `fetch` would break the CSP's `connect-src 'self'`); the e2e test asserts it parsed.

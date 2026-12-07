@@ -78,3 +78,23 @@ test("the configurator loads with no console errors and offers an embed snippet"
   await expect.poll(() => page.url()).toContain("#p=");
   expect(errors).toEqual([]);
 });
+
+test("the link compiles into a bill of materials, a cut list and a valid flat-pack SVG", async ({ page }) => {
+  await page.goto(`/c#p=${payload("chair")}`);
+  const bom = page.locator("#bom tbody tr");
+  await expect(bom.first()).toBeVisible();
+  const qty = await bom.evaluateAll((rows) =>
+    rows.reduce((s, r) => s + Number(r.lastElementChild?.textContent ?? 0), 0),
+  );
+  expect(qty).toBe(6);
+  await expect(page.locator("#cutlist tbody tr")).toHaveCount(2);
+  await expect(page.locator("#pack-summary")).toContainText("waste");
+  const layout = page.locator("#layout");
+  await expect(layout).toHaveAttribute("data-valid", "true");
+  const svgOk = await layout.evaluate((el) => ({
+    error: el.tagName.toLowerCase() === "svg" ? 0 : 1,
+    panels: el.querySelectorAll("g.panel").length,
+  }));
+  expect(svgOk.error).toBe(0);
+  expect(svgOk.panels).toBe(2);
+});
