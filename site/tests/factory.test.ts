@@ -19,6 +19,7 @@ describe("bill of materials", () => {
   it("lists every part of the program with final dimensions", () => {
     const { lines, cuts } = bom(chair.tree, chair.mmPerUnit, "walnut");
     expect(lines.reduce((s, l) => s + l.quantity, 0)).toBe(6);
+    expect(lines.find((l) => l.kind === "cylinder")?.quantity).toBe(4); // identical legs group together
     expect(cuts).toEqual([]);
     const boxes = lines.filter((l) => l.kind === "box");
     expect(boxes).toHaveLength(2);

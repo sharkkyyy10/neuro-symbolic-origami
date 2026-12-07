@@ -160,6 +160,7 @@ section {
 
 .figure {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
   gap: calc(var(--u) * 3);
   margin-top: calc(var(--u) * 3);
@@ -460,6 +461,7 @@ pre {
 
 .cfg-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
   gap: calc(var(--u) * 3);
 }

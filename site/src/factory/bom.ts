@@ -31,14 +31,17 @@ const round = (v: number) => Math.round(v * 2) / 2; // half-millimetre
 export function instances(root: Node, mmPerUnit: number, material: string): { parts: Part[]; cuts: Part[] } {
   const parts: Part[] = [];
   const cuts: Part[] = [];
-  let next = 0;
+  // unnamed parts are lettered by shape and size, so identical parts share a name and group together
+  const letters = new Map<string, string>();
   const go = (n: Node, adding: boolean, copies: ((p: number[]) => number[])[]): void => {
     if (n.type === "prim") {
-      const id = n.name || `${n.kind.replace("_", " ")} ${String.fromCharCode(65 + (next++ % 26))}`;
       const dims: Record<string, number> = {};
       DIM_NAMES[n.kind].forEach((d, i) => {
         dims[d] = round(Math.abs(n.dims[i] ?? 0) * mmPerUnit);
       });
+      const sig = `${n.kind}|${JSON.stringify(dims)}`;
+      if (!letters.has(sig)) letters.set(sig, String.fromCharCode(65 + (letters.size % 26)));
+      const id = n.name || `${n.kind.replace("_", " ")} ${letters.get(sig)}`;
       for (const t of copies) {
         const p = t([...n.pos]);
         const position: [number, number, number] = [

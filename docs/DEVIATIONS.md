@@ -8,6 +8,15 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   and log a console error, which would fail the required zero-console-errors test. The verbatim
   worker adds no response headers, so pages can be framed; the configurator relies on that
   (merchants embed `/c` in an `<iframe>`).
+- **`scripts/deploy.sh` accepts HTTP 202 for asset-upload buckets.** The live Cloudflare API answers 202
+  for every bucket except the last; the verbatim script stopped with "unexpected HTTP 202" on the first
+  real deploy. One status pattern changed; nothing else in the appendix files was modified.
+- **First-deploy race, not changed:** on the very first deploy `/healthz` returned 404 seconds after the
+  upload (the home check retries, the health check does not). A rerun 20 seconds later passed every smoke
+  check; the script was left as is.
+- **Performance, measured on the live site:** Largest Contentful Paint 0.19 to 0.27 s (three loads each of
+  `/` and `/c`, desktop Chromium); all JavaScript chunks together 33 kB gzipped.
+- **Python versions:** developed on Python 3.14 locally; CI runs 3.12 as the plan's workflow specifies.
 - **MBB validator:** section 12 names `scripts/validate_mbb.py`; the appendix and `check.sh` use
   `scripts/validate_mbb.mjs`. The appendix version is the one shipped.
 

@@ -87,6 +87,7 @@ test("the link compiles into a bill of materials, a cut list and a valid flat-pa
     rows.reduce((s, r) => s + Number(r.lastElementChild?.textContent ?? 0), 0),
   );
   expect(qty).toBe(6);
+  await expect(page.locator("#bom tbody tr")).toHaveCount(3); // seat, four legs, back
   await expect(page.locator("#cutlist tbody tr")).toHaveCount(2);
   await expect(page.locator("#pack-summary")).toContainText("waste");
   const layout = page.locator("#layout");
