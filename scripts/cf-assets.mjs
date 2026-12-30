@@ -130,7 +130,11 @@ switch (cmd) {
       bindings,
       assets: {
         jwt,
-        config: { html_handling: "auto-trailing-slash", not_found_handling: "single-page-application" },
+        config: {
+          html_handling: "auto-trailing-slash",
+          not_found_handling: "single-page-application",
+          run_worker_first: true, // so the worker can add security headers to asset responses too
+        },
       },
     };
     writeFileSync(out, JSON.stringify(meta));

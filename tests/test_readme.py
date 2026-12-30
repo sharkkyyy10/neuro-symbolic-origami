@@ -46,3 +46,14 @@ def test_link_sizes_match_vectors() -> None:
     vectors = json.loads((ROOT / "site" / "public" / "data" / "link-vectors.json").read_text())
     by = {c["name"]: c["bytes"] for c in vectors["cases"]}
     assert f"{by['chair']}-byte payload ({by['signed']} bytes when signed)" in README
+
+
+def test_physics_numbers_match_vectors() -> None:
+    vectors = json.loads((ROOT / "site" / "public" / "data" / "link-vectors.json").read_text())
+    by = {c["name"]: c for c in vectors["cases"]}
+    ph = by["chair"]["physics"]
+    assert (
+        f"{ph['mass_kg']:.1f} kg in solid walnut and stands until tilted past {ph['tip_angle_deg']:.1f}°"
+        in README
+    )
+    assert f"(tipping angle {by['tippy']['physics']['tip_angle_deg']:.1f}°)" in README

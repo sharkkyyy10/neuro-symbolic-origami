@@ -7,7 +7,8 @@ import { b64url, customise, decode, encode, type Link, MATERIALS, unb64url } fro
 import { enforce } from "./link/constraints";
 import { verify } from "./link/verify";
 import { initMotion } from "./motion";
-import { flatParams, quantize } from "./nso";
+import { flatParams, quantize, withParams } from "./nso";
+import { mountPhysics } from "./physics/panel";
 import { compileProgram } from "./render/compile";
 import { Raymarcher } from "./render/raymarch";
 
@@ -81,7 +82,14 @@ async function main(): Promise<void> {
     );
     flags.dataset.count = String(list.length);
   };
-  showFlags(checked.flags);
+  let constraintFlags = checked.flags;
+  let physicsFlag: string | null = null;
+  const renderFlags = () => showFlags(physicsFlag ? [...constraintFlags, physicsFlag] : constraintFlags);
+  renderFlags();
+  const refreshPhysics = mountPhysics($("physics"), (flag) => {
+    physicsFlag = flag;
+    renderFlags();
+  });
 
   const canvas = $<HTMLCanvasElement>("viewport");
   let rm: Raymarcher | null = null;
@@ -117,7 +125,8 @@ async function main(): Promise<void> {
       current = customise(original, values, selected);
       sig.textContent = describe(true);
       sig.dataset.verdict = "custom";
-      showFlags(enforce(current).flags);
+      constraintFlags = enforce(current).flags;
+      renderFlags();
     }
     const bytes = encode(current);
     const frag = `p=${b64url(bytes)}${hash.k ? `&k=${hash.k}` : ""}`;
@@ -127,6 +136,12 @@ async function main(): Promise<void> {
     $("embed-code").textContent =
       `<iframe src="${location.origin}/c#${frag}" width="720" height="560" style="border:0" title="${original.title || "Product configurator"}"></iframe>`;
     refreshFactory();
+    refreshPhysics({
+      tree: withParams(original.tree, values),
+      mmPerUnit: original.mmPerUnit,
+      material: MATERIALS[selected] ?? "oak",
+      minTipDeg: original.minTipDeg,
+    });
     requestDraw();
   };
 

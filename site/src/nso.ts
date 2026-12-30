@@ -219,7 +219,9 @@ export function decodeProgram(data: Uint8Array, start = 0): { node: Node; end: n
     for (let i = 0; i < n; i++) {
       const lo = u8();
       const hi = u8();
-      vals.push(fromHalf(lo | (hi << 8)));
+      const v = fromHalf(lo | (hi << 8));
+      if (!Number.isFinite(v)) throw new Error("non-finite parameter");
+      vals.push(v);
     }
     return vals;
   };

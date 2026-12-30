@@ -60,7 +60,10 @@ class _Reader:
         return self.take(1)[0]
 
     def f16(self, n: int) -> list[float]:
-        return [float(x) for x in np.frombuffer(self.take(2 * n), dtype="<f2")]
+        vals = [float(x) for x in np.frombuffer(self.take(2 * n), dtype="<f2")]
+        if not all(np.isfinite(vals)):
+            raise ValueError("non-finite parameter")  # inf/NaN would poison every distance downstream
+        return vals
 
 
 def encode_program(node: P.Node) -> bytes:

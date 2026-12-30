@@ -172,3 +172,21 @@ def link_sign(
     signed = linkcodec.encode(linkcodec.sign(link, priv))
     pub = linkcodec.b64url(priv.public_key().public_bytes_raw())
     typer.echo(f"/c#p={linkcodec.b64url(signed)}&k={pub}")
+
+
+@app.command("physics")
+def physics_cmd(
+    nso: Path = typer.Argument(..., help="Input .nso file."),
+    mm_per_unit: float = typer.Option(500.0, "--mm-per-unit", help="Millimetres per model unit."),
+    material: str = typer.Option("oak", "--material"),
+) -> None:
+    """Mass, centre of mass, footprint and tipping angle of a program, as JSON."""
+    import json
+
+    from nso import physics
+
+    try:
+        r = physics.analyse(container.decode(nso.read_bytes()).program, mm_per_unit, material)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(r.to_dict(), indent=2))

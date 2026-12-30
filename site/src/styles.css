@@ -530,3 +530,64 @@ pre {
   border: 1px solid var(--grid);
   border-radius: 6px;
 }
+
+#physics {
+  margin-top: calc(var(--u) * 4);
+}
+
+.physics-body {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+  align-items: start;
+  font-size: var(--s-1);
+}
+
+.physics-body dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: calc(var(--u) * 0.5) calc(var(--u) * 2);
+  margin: 0;
+}
+
+.physics-body dt {
+  color: var(--muted);
+}
+
+.physics-body dd {
+  margin: 0;
+  font-family: var(--mono);
+}
+
+#physics-verdict {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+#physics[data-ok="false"] #physics-verdict,
+#physics[data-stable="false"] #physics-verdict {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.topview {
+  width: 160px;
+  height: 160px;
+  border: 1px solid var(--grid);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.topview .foot {
+  fill: #f3d9c9;
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.topview .com {
+  fill: var(--graphite);
+}
+
+.topview .com.bad {
+  fill: var(--accent);
+}

@@ -161,6 +161,10 @@ done
 curl -fsS "$URL/healthz" | grep -qx "ok" || die "/healthz failed"
 curl -fsS -H "Sec-Fetch-Mode: navigate" -H "Accept: text/html" "$URL/__spa/route/check" | grep -q "<title>$DISPLAY_NAME" \
   || die "SPA route fallback failed"
+curl -fsS -D "$WORK/headers.txt" -o /dev/null "$URL/" || die "header check request failed"
+grep -qi '^x-content-type-options: nosniff' "$WORK/headers.txt" || die "security headers missing on /"
+grep -qi "^content-security-policy:.*frame-ancestors 'none'" "$WORK/headers.txt" || die "CSP header missing on /"
+log "ok security headers"
 for p in $SMOKE_PATHS; do
   size="$(curl -fsS -o /dev/null -w '%{size_download}' "$URL$p")" || die "smoke path $p failed"
   [[ "$size" -gt 0 ]] || die "smoke path $p is empty"

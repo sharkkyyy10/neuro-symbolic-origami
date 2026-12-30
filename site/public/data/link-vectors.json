@@ -1,6 +1,6 @@
 {
  "public_key": "ANBaHR6iUTltVXr71FiLPG2Z2-uXL-0QoyVi6ibc3Po",
- "tampered_b64url": "AQdAQEBAQArNOh4tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUqkU978zUIWTf8p3XUHrtb0FkH72vq0AnPusIAS03d20y366jaqt91asrp2mzgX5IQ8psJZ_ouw-bgpBZOv71Aw",
+ "tampered_b64url": "AQdAQEBAQArNOh4tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwUBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwCAEgEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUreuPDHvGsSO5iOXwfFGBlK-fXWjeRsTdI1fv3IRI6uMKOSxZz6HGbq3WTAzU6uT0IXb6_S0-cHx5giIudU73wk",
  "materials": [
   "oak",
   "walnut",
@@ -14,8 +14,8 @@
  "cases": [
   {
    "name": "chair",
-   "b64url": "AQRAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWly",
-   "bytes": 228,
+   "b64url": "AQRAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwUBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwCAEgEAAECBAH0AQpPc2xvIGNoYWly",
+   "bytes": 231,
    "tree": {
     "type": "op",
     "kind": "union",
@@ -255,6 +255,70 @@
    "price_cents": null,
    "currency": "EUR",
    "signed": false,
+   "min_tip_deg": 8.0,
+   "physics": {
+    "volume_l": 12.996625,
+    "mass_kg": 8.31784,
+    "com_mm": [
+     -0.0,
+     455.188,
+     -68.723
+    ],
+    "height_mm": 787.981,
+    "footprint_mm": [
+     [
+      -210.938,
+      -171.875
+     ],
+     [
+      -207.031,
+      -179.688
+     ],
+     [
+      -199.219,
+      -183.594
+     ],
+     [
+      199.219,
+      -183.594
+     ],
+     [
+      207.031,
+      -179.688
+     ],
+     [
+      210.938,
+      -171.875
+     ],
+     [
+      210.938,
+      171.875
+     ],
+     [
+      207.031,
+      179.688
+     ],
+     [
+      199.219,
+      183.594
+     ],
+     [
+      -199.219,
+      183.594
+     ],
+     [
+      -207.031,
+      179.688
+     ],
+     [
+      -210.938,
+      171.875
+     ]
+    ],
+    "footprint_area_cm2": 1547.241,
+    "tip_angle_deg": 14.1634,
+    "stable": true
+   },
    "enforced": {
     "values": [
      0.85009765625,
@@ -299,8 +363,8 @@
   },
   {
    "name": "priced",
-   "b64url": "AQZAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUg",
-   "bytes": 235,
+   "b64url": "AQZAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwUBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwCAEgEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUg",
+   "bytes": 238,
    "tree": {
     "type": "op",
     "kind": "union",
@@ -540,6 +604,70 @@
    "price_cents": 34900,
    "currency": "EUR",
    "signed": false,
+   "min_tip_deg": 8.0,
+   "physics": {
+    "volume_l": 12.996625,
+    "mass_kg": 8.31784,
+    "com_mm": [
+     -0.0,
+     455.188,
+     -68.723
+    ],
+    "height_mm": 787.981,
+    "footprint_mm": [
+     [
+      -210.938,
+      -171.875
+     ],
+     [
+      -207.031,
+      -179.688
+     ],
+     [
+      -199.219,
+      -183.594
+     ],
+     [
+      199.219,
+      -183.594
+     ],
+     [
+      207.031,
+      -179.688
+     ],
+     [
+      210.938,
+      -171.875
+     ],
+     [
+      210.938,
+      171.875
+     ],
+     [
+      207.031,
+      179.688
+     ],
+     [
+      199.219,
+      183.594
+     ],
+     [
+      -199.219,
+      183.594
+     ],
+     [
+      -207.031,
+      179.688
+     ],
+     [
+      -210.938,
+      171.875
+     ]
+    ],
+    "footprint_area_cm2": 1547.241,
+    "tip_angle_deg": 14.1634,
+    "stable": true
+   },
    "enforced": {
     "values": [
      0.85009765625,
@@ -584,8 +712,8 @@
   },
   {
    "name": "signed",
-   "b64url": "AQdAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUqkU978zUIWTf8p3XUHrtb0FkH72vq0AnPusIAS03d20y366jaqt91asrp2mzgX5IQ8psJZ_ouw-bgpBZOv71Aw",
-   "bytes": 299,
+   "b64url": "AQdAQEBAQArNOh8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwUBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwCAEgEAAECBAH0AQpPc2xvIGNoYWlyVIgAAEVVUreuPDHvGsSO5iOXwfFGBlK-fXWjeRsTdI1fv3IRI6uMKOSxZz6HGbq3WTAzU6uT0IXb6_S0-cHx5giIudU73wk",
+   "bytes": 302,
    "tree": {
     "type": "op",
     "kind": "union",
@@ -825,6 +953,70 @@
    "price_cents": 34900,
    "currency": "EUR",
    "signed": true,
+   "min_tip_deg": 8.0,
+   "physics": {
+    "volume_l": 12.996625,
+    "mass_kg": 8.31784,
+    "com_mm": [
+     -0.0,
+     455.188,
+     -68.723
+    ],
+    "height_mm": 787.981,
+    "footprint_mm": [
+     [
+      -210.938,
+      -171.875
+     ],
+     [
+      -207.031,
+      -179.688
+     ],
+     [
+      -199.219,
+      -183.594
+     ],
+     [
+      199.219,
+      -183.594
+     ],
+     [
+      207.031,
+      -179.688
+     ],
+     [
+      210.938,
+      -171.875
+     ],
+     [
+      210.938,
+      171.875
+     ],
+     [
+      207.031,
+      179.688
+     ],
+     [
+      199.219,
+      183.594
+     ],
+     [
+      -199.219,
+      183.594
+     ],
+     [
+      -207.031,
+      179.688
+     ],
+     [
+      -210.938,
+      171.875
+     ]
+    ],
+    "footprint_area_cm2": 1547.241,
+    "tip_angle_deg": 14.1634,
+    "stable": true
+   },
    "enforced": {
     "values": [
      0.85009765625,
@@ -869,8 +1061,8 @@
   },
   {
    "name": "out_of_range",
-   "b64url": "AQRAQEBAQAoAQB8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwQBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwEAAECBAH0AQpPc2xvIGNoYWly",
-   "bytes": 228,
+   "b64url": "AQRAQEBAQAoAQB8tADoAAGaqAAAaHylmOhQ2ALhINRofKWY6FLYAuEg1Gh8pZjoUNgC4SLUaHylmOhS2ALhItQvNOpo5risAAEg1ZrbNsAAAAAAFAADNOM08ClNlYXQgd2lkdGgCAGY4ADwKU2VhdCBkZXB0aBsAZjYAPAtCYWNrIGhlaWdodCAAM7cAAAlCYWNrIHRpbHQGAGYmeywNTGVnIHRoaWNrbmVzcwUBGgAAADM7ZjwBCwAGAAA8ADwBEAAGAAA8ADwBFQAGAAA8ADwCAEgEAAECBAH0AQpPc2xvIGNoYWly",
+   "bytes": 231,
    "tree": {
     "type": "op",
     "kind": "union",
@@ -1110,6 +1302,70 @@
    "price_cents": null,
    "currency": "EUR",
    "signed": false,
+   "min_tip_deg": 8.0,
+   "physics": {
+    "volume_l": 16.766819,
+    "mass_kg": 10.730764,
+    "com_mm": [
+     -0.0,
+     462.098,
+     -67.349
+    ],
+    "height_mm": 787.981,
+    "footprint_mm": [
+     [
+      -210.938,
+      -171.875
+     ],
+     [
+      -207.031,
+      -179.688
+     ],
+     [
+      -199.219,
+      -183.594
+     ],
+     [
+      199.219,
+      -183.594
+     ],
+     [
+      207.031,
+      -179.688
+     ],
+     [
+      210.938,
+      -171.875
+     ],
+     [
+      210.938,
+      171.875
+     ],
+     [
+      207.031,
+      179.688
+     ],
+     [
+      199.219,
+      183.594
+     ],
+     [
+      -199.219,
+      183.594
+     ],
+     [
+      -207.031,
+      179.688
+     ],
+     [
+      -210.938,
+      171.875
+     ]
+    ],
+    "footprint_area_cm2": 1547.241,
+    "tip_angle_deg": 14.1203,
+    "stable": true
+   },
    "enforced": {
     "values": [
      1.2001953125,
@@ -1150,6 +1406,171 @@
     ],
     "flags": 2,
     "selected": 1
+   }
+  },
+  {
+   "name": "tippy",
+   "b64url": "AQRAGq4vZi4AAM26AAAKzTTNPM00zTRmsgAAAAECAEUBBQWQAQ5MZWFuaW5nIGNvbHVtbg",
+   "bytes": 52,
+   "tree": {
+    "type": "op",
+    "kind": "union",
+    "k": null,
+    "a": {
+     "type": "prim",
+     "kind": "cylinder",
+     "dims": [
+      0.1199951171875,
+      0.0999755859375
+     ],
+     "pos": [
+      0.0,
+      -0.85009765625,
+      0.0
+     ],
+     "rot": null,
+     "axis": 1,
+     "name": ""
+    },
+    "b": {
+     "type": "prim",
+     "kind": "box",
+     "dims": [
+      0.300048828125,
+      1.2001953125,
+      0.300048828125
+     ],
+     "pos": [
+      0.300048828125,
+      -0.199951171875,
+      0.0
+     ],
+     "rot": null,
+     "axis": 1,
+     "name": ""
+    },
+    "name": ""
+   },
+   "params": [
+    0.1199951171875,
+    0.0999755859375,
+    0.0,
+    -0.85009765625,
+    0.0,
+    0.300048828125,
+    1.2001953125,
+    0.300048828125,
+    0.300048828125,
+    -0.199951171875,
+    0.0
+   ],
+   "exposed": [],
+   "ratios": [],
+   "materials": [
+    5
+   ],
+   "selected": 5,
+   "mm_per_unit": 400,
+   "title": "Leaning column",
+   "price_cents": null,
+   "currency": "EUR",
+   "signed": false,
+   "min_tip_deg": 5.0,
+   "physics": {
+    "volume_l": 7.249171,
+    "mass_kg": 56.905996,
+    "com_mm": [
+     115.184,
+     269.279,
+     0.0
+    ],
+    "height_mm": 520.093,
+    "footprint_mm": [
+     [
+      -46.875,
+      -15.625
+     ],
+     [
+      -40.625,
+      -28.125
+     ],
+     [
+      -28.125,
+      -40.625
+     ],
+     [
+      -15.625,
+      -46.875
+     ],
+     [
+      15.625,
+      -46.875
+     ],
+     [
+      28.125,
+      -40.625
+     ],
+     [
+      40.625,
+      -28.125
+     ],
+     [
+      46.875,
+      -15.625
+     ],
+     [
+      46.875,
+      15.625
+     ],
+     [
+      40.625,
+      28.125
+     ],
+     [
+      28.125,
+      40.625
+     ],
+     [
+      15.625,
+      46.875
+     ],
+     [
+      -15.625,
+      46.875
+     ],
+     [
+      -28.125,
+      40.625
+     ],
+     [
+      -40.625,
+      28.125
+     ],
+     [
+      -46.875,
+      15.625
+     ]
+    ],
+    "footprint_area_cm2": 73.828,
+    "tip_angle_deg": -14.2341,
+    "stable": false
+   },
+   "enforced": {
+    "values": [
+     0.1199951171875,
+     0.0999755859375,
+     0.0,
+     -0.85009765625,
+     0.0,
+     0.300048828125,
+     1.2001953125,
+     0.300048828125,
+     0.300048828125,
+     -0.199951171875,
+     0.0
+    ],
+    "flags": 0,
+    "selected": 5
    }
   }
  ]

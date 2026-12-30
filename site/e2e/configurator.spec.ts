@@ -99,3 +99,35 @@ test("the link compiles into a bill of materials, a cut list and a valid flat-pa
   expect(svgOk.error).toBe(0);
   expect(svgOk.panels).toBe(2);
 });
+
+test("physics: the chair stands, and the tipping angle follows the sliders", async ({ page }) => {
+  await page.goto(`/c#p=${payload("chair")}`);
+  const phys = page.locator("#physics");
+  await expect(phys).toHaveAttribute("data-stable", "true", { timeout: 20_000 });
+  await expect(phys).toHaveAttribute("data-ok", "true");
+  await expect(page.locator("#physics-verdict")).toContainText("Stands");
+  await expect(phys).toContainText("kg in solid walnut");
+  const before = await phys.getAttribute("data-tip");
+  const back = page.locator("#cfg-params input[type=range]").nth(2); // back height
+  await back.focus();
+  for (let i = 0; i < 30; i++) await page.keyboard.press("ArrowRight");
+  await expect.poll(() => phys.getAttribute("data-tip"), { timeout: 20_000 }).not.toBe(before);
+});
+
+test("physics: a link that would topple is flagged against its stability minimum", async ({ page }) => {
+  await page.goto(`/c#p=${payload("tippy")}`);
+  const phys = page.locator("#physics");
+  await expect(phys).toHaveAttribute("data-stable", "false", { timeout: 20_000 });
+  await expect(phys).toHaveAttribute("data-ok", "false");
+  await expect(page.locator("#flags")).toContainText("stability minimum");
+  await expect(page.locator("#physics-verdict")).toContainText("Falls over");
+});
+
+test("axe reports no serious or critical violations on the configurator", async ({ page }) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  await page.goto(`/c#p=${payload("chair")}`);
+  await expect(page.locator("#physics")).toHaveAttribute("data-stable", /true|false/, { timeout: 20_000 });
+  const results = await new AxeBuilder({ page }).analyze();
+  const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+});

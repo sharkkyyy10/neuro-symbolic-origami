@@ -1,5 +1,5 @@
 // Configurator link codec: the TypeScript twin of src/nso/linkcodec.py (layout documented there).
-import { decodeProgram, encodeProgram, fromHalf, type Node, toHalf, withParams } from "../nso";
+import { decodeProgram, encodeProgram, flatParams, fromHalf, type Node, toHalf, withParams } from "../nso";
 
 export const VERSION = 1;
 export const F_SIGNED = 1;
@@ -38,6 +38,8 @@ export interface Link {
   title: string;
   priceCents: number | null;
   currency: string;
+  /** Stability constraint: the product must stand when tilted this far (degrees). */
+  minTipDeg: number | null;
   signature: Uint8Array | null;
 }
 
@@ -77,13 +79,17 @@ export function body(link: Link, signed = link.signature !== null): Uint8Array {
     f16(e.hi);
     text(e.label);
   }
-  out.push(link.ratios.length);
+  out.push(link.ratios.length + (link.minTipDeg !== null ? 1 : 0));
   for (const r of link.ratios) {
     out.push(1);
     u16(r.a);
     u16(r.b);
     f16(r.lo);
     f16(r.hi);
+  }
+  if (link.minTipDeg !== null) {
+    out.push(2);
+    f16(link.minTipDeg);
   }
   if (!link.materials.includes(link.selected)) throw new Error("selected material is not allowed");
   out.push(link.materials.length, ...link.materials, link.selected);
@@ -111,10 +117,16 @@ export function encode(link: Link): Uint8Array {
   return out;
 }
 
+export const MAX_PAYLOAD = 4096; // a product is a few hundred bytes; larger is hostile or broken
+export const MAX_MAGNITUDE = 16; // model units; shapes live in [-1, 1]^3
+
 export function decode(payload: Uint8Array): Link {
+  if (payload.length > MAX_PAYLOAD) throw new Error(`link payload larger than ${MAX_PAYLOAD} bytes`);
   if (payload.length < 2 || payload[0] !== VERSION) throw new Error("unsupported link version");
   const flags = payload[1] ?? 0;
   const { node, end } = decodeProgram(payload, 2);
+  if (flatParams(node).some((p) => Math.abs(p.value) > MAX_MAGNITUDE))
+    throw new Error("implausible parameter magnitude");
   let pos = end;
   const take = (n: number) => {
     if (pos + n > payload.length) throw new Error("truncated link");
@@ -127,14 +139,23 @@ export function decode(payload: Uint8Array): Link {
     const b = take(2);
     return (b[0] ?? 0) | ((b[1] ?? 0) << 8);
   };
-  const f16 = () => fromHalf(u16());
+  const f16 = () => {
+    const v = fromHalf(u16());
+    if (!Number.isFinite(v)) throw new Error("non-finite value in link");
+    return v;
+  };
   const text = () => dec.decode(take(u8()));
   const exposed: Exposed[] = [];
   for (let i = 0, n = u8(); i < n; i++) exposed.push({ index: u16(), lo: f16(), hi: f16(), label: text() });
   const ratios: Ratio[] = [];
+  let minTipDeg: number | null = null;
   for (let i = 0, n = u8(); i < n; i++) {
-    if (u8() !== 1) throw new Error("unknown constraint kind");
-    ratios.push({ a: u16(), b: u16(), lo: f16(), hi: f16() });
+    const kind = u8();
+    if (kind === 1) ratios.push({ a: u16(), b: u16(), lo: f16(), hi: f16() });
+    else if (kind === 2 && minTipDeg === null) {
+      minTipDeg = f16();
+      if (minTipDeg < 0 || minTipDeg > 89) throw new Error("stability angle out of range");
+    } else throw new Error("unknown or repeated constraint kind");
   }
   const materials = Array.from(take(u8()));
   const selected = u8();
@@ -149,6 +170,14 @@ export function decode(payload: Uint8Array): Link {
   }
   const signature = flags & F_SIGNED ? take(64).slice() : null;
   if (pos !== payload.length) throw new Error("trailing bytes in link");
+  const n = flatParams(node).length;
+  const ok = (i: number) => i >= 0 && i < n;
+  if (exposed.some((e) => !ok(e.index)) || ratios.some((r) => !ok(r.a) || !ok(r.b))) {
+    throw new Error("constraint refers to a missing parameter");
+  }
+  if (!materials.length || materials.some((m) => m >= MATERIALS.length) || selected >= MATERIALS.length) {
+    throw new Error("unknown material");
+  }
   return {
     tree: node,
     exposed,
@@ -159,6 +188,7 @@ export function decode(payload: Uint8Array): Link {
     title,
     priceCents,
     currency,
+    minTipDeg,
     signature,
   };
 }

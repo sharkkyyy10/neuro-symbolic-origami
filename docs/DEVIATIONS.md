@@ -80,3 +80,18 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   materials (laminate, metals, terracotta). Kerf 3 mm.
 - **SVG check in the browser:** the panel parses its own SVG with `DOMParser` and inlines it (a blob
   `fetch` would break the CSP's `connect-src 'self'`); the e2e test asserts it parsed.
+
+## Hardening pass (2026-12-30)
+
+- **Appendix files changed on request:** `worker/index.js` now adds security headers (CSP with
+  `frame-ancestors 'none'` except on `/c`, `nosniff`, `no-referrer`, permissions policy, COOP), and
+  `scripts/cf-assets.mjs` sets `run_worker_first: true` so asset responses pass through the worker;
+  `scripts/deploy.sh` smoke-tests the headers. This supersedes the earlier "CSP only in a meta tag".
+- **Decoders:** fuzzing found that a one-bit mutation could yield a link whose constraint pointed past
+  the end of the program (a crash in enforcement), and that `inf`/`NaN` float16 values decoded silently.
+  Both decoders now reject non-finite values, payloads over 4,096 bytes, magnitudes over 16 model units,
+  missing parameter references and unknown materials.
+- **`public/boot.js`:** reloads once if a hashed asset fails to load during the minute after a deploy
+  when the edge can serve mixed versions.
+- **New link constraint kind 2 (stability):** a minimum tipping angle in degrees, checked by the viewer's
+  physics analysis; older links without it decode unchanged.

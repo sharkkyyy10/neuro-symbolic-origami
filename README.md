@@ -58,7 +58,7 @@ Every number below comes from [`results/mbb.json`](results/mbb.json) and
 Because a product is only a few dozen bytes, it fits in a link: `/c#p=<base64url>`. The link carries
 the program, the parameters a customer may change and their ranges, constraints between parameters
 (ratios; one slider can drive all four legs), the allowed materials, the scale in millimetres and an
-optional price. The demo chair is a 228-byte payload (299 bytes when signed).
+optional price. The demo chair is a 231-byte payload (302 bytes when signed).
 
 - The viewer **enforces the constraints**: out-of-range values are clamped and flagged, so a link
   cannot request an impossible product.
@@ -68,6 +68,17 @@ optional price. The demo chair is a 228-byte payload (299 bytes when signed).
   valid signature, and drops the signature as soon as the customer changes anything. The public key
   goes in the merchant's embed (`&k=…`), never inside the payload.
 - Embedding is one `<iframe>`; the page offers the snippet.
+
+**Physics in the link:** the configurator also checks, in the browser and from the link alone, whether
+the product will stand. It voxelises the program (parts treated as solid), weighs it with the chosen
+material's density, finds the centre of mass and the footprint on the floor, and computes the tipping
+angle: how far the product can be tilted before it falls. A merchant can put a minimum tipping angle in
+the link as a constraint, so a customer cannot configure a chair that topples. The demo chair weighs
+8.3 kg in solid walnut and stands until tilted past 14.2° (its link asks for
+8°); a test link with a leaning column is flagged because it falls over as it stands
+(tipping angle -14.2°). Against closed-form answers for boxes and cylinders the
+analysis is within 0.5° on tipping angle and 0.5% on volume; `nso physics file.nso` gives the same
+numbers in Python, and shared test vectors keep both implementations in agreement.
 
 **Link to factory:** the same link compiles, offline in the browser, into a bill of materials (every
 part with final dimensions and material), a cut list for panel parts (thickness, width, length, grain)
@@ -115,6 +126,16 @@ Design choices and every departure from the build plan are in [docs/DEVIATIONS.m
 - The search is greedy and can miss structure (holes, fine detail); organic shapes compress poorly.
 - Editing changes numbers, not topology: a slider cannot add a fifth leg. Part names on the site are
   borrowed from the shape generator's labels by nearest match; the extraction itself is unlabeled.
+
+## Security
+
+- Every decoder (`.nso` files and configurator links, in Python and TypeScript) rejects non-finite
+  numbers, oversized payloads, implausible magnitudes and references to missing parameters; fuzz tests
+  throw thousands of random and mutated payloads at both and accept only clean errors.
+- The edge worker sends a Content-Security-Policy, `nosniff`, a no-referrer policy and a restrictive
+  permissions policy on every response; only the configurator may be framed (that is how merchants
+  embed it). The deploy script checks the headers are live.
+- Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## Privacy
 

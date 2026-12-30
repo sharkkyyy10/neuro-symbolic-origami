@@ -5,7 +5,8 @@ Binary layout (little-endian), sent as unpadded base64url in ``/c#p=<payload>[&k
     version u8 = 1 | flags u8 (1 signed, 2 price, 4 title)
     program bytes (as in .nso)
     n_exposed u8, then per parameter: index u16 | min f16 | max f16 | label (u8 length + UTF-8)
-    n_constraints u8, then per constraint: kind u8 (1 = ratio) | a u16 | b u16 | lo f16 | hi f16
+    n_constraints u8, then per constraint: kind u8, then
+        1 = ratio: a u16 | b u16 | lo f16 | hi f16;  2 = stability: minimum tipping angle f16 (degrees)
     n_materials u8 | material ids u8... | selected u8
     mm_per_unit u16
     [title: u8 length + UTF-8]
@@ -28,7 +29,7 @@ from typing import Any
 import numpy as np
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
-from nso import container
+from nso import container, physics
 from nso import program as P
 
 VERSION = 1
@@ -85,7 +86,12 @@ class Link:
     title: str = ""
     price_cents: int | None = None
     currency: str = "EUR"
+    min_tip_deg: float | None = None  # stability constraint: must stand when tilted this far
     signature: bytes | None = field(default=None, compare=False)
+
+    def __post_init__(self) -> None:
+        if self.min_tip_deg is not None:
+            object.__setattr__(self, "min_tip_deg", q16(self.min_tip_deg))
 
 
 def b64url(data: bytes) -> str:
@@ -121,9 +127,11 @@ def body(link: Link) -> bytes:
         if not 0 <= e.index < n:
             raise ValueError("exposed parameter out of range")
         out += struct.pack("<H", e.index) + _f16(e.lo) + _f16(e.hi) + _text(e.label)
-    out.append(len(link.ratios))
+    out.append(len(link.ratios) + (link.min_tip_deg is not None))
     for r in link.ratios:
         out += bytes([1]) + struct.pack("<HH", r.a, r.b) + _f16(r.lo) + _f16(r.hi)
+    if link.min_tip_deg is not None:
+        out += bytes([2]) + _f16(link.min_tip_deg)
     if link.selected not in link.materials or any(not 0 <= m < len(MATERIALS) for m in link.materials):
         raise ValueError("bad material list")
     out.append(len(link.materials))
@@ -159,11 +167,19 @@ def verify(payload: bytes, public_key: bytes) -> bool:
     return True
 
 
+MAX_PAYLOAD = 4096  # bytes; a product is a few hundred, so anything larger is hostile or broken
+MAX_MAGNITUDE = 16.0  # model units; shapes live in [-1, 1]^3, so larger values cannot be a real product
+
+
 def decode(payload: bytes) -> Link:
+    if len(payload) > MAX_PAYLOAD:
+        raise ValueError(f"link payload larger than {MAX_PAYLOAD} bytes")
     if len(payload) < 2 or payload[0] != VERSION:
         raise ValueError("unsupported link version")
     flags = payload[1]
     root, pos = container.decode_program(payload, 2)
+    if any(abs(v) > MAX_MAGNITUDE for v in P.flat_values(P.Program(root)).tolist()):
+        raise ValueError("implausible parameter magnitude")
 
     def take(n: int) -> bytes:
         nonlocal pos
@@ -174,7 +190,10 @@ def decode(payload: bytes) -> Link:
         return out
 
     def f16() -> float:
-        return float(np.frombuffer(take(2), dtype="<f2")[0])
+        v = float(np.frombuffer(take(2), dtype="<f2")[0])
+        if not np.isfinite(v):
+            raise ValueError("non-finite value in link")
+        return v
 
     def text() -> str:
         return take(take(1)[0]).decode("utf-8")
@@ -185,11 +204,18 @@ def decode(payload: bytes) -> Link:
         lo, hi = f16(), f16()
         exposed.append(Exposed(idx, lo, hi, text()))
     ratios = []
+    min_tip: float | None = None
     for _ in range(take(1)[0]):
-        if take(1)[0] != 1:
-            raise ValueError("unknown constraint kind")
-        a, b = struct.unpack("<HH", take(4))
-        ratios.append(Ratio(a, b, f16(), f16()))
+        kind = take(1)[0]
+        if kind == 1:
+            a, b = struct.unpack("<HH", take(4))
+            ratios.append(Ratio(a, b, f16(), f16()))
+        elif kind == 2 and min_tip is None:
+            min_tip = f16()
+            if not 0.0 <= min_tip <= 89.0:
+                raise ValueError("stability angle out of range")
+        else:
+            raise ValueError("unknown or repeated constraint kind")
     mats = tuple(take(take(1)[0]))
     selected = take(1)[0]
     (mm,) = struct.unpack("<H", take(2))
@@ -201,8 +227,23 @@ def decode(payload: bytes) -> Link:
     sig = take(64) if flags & F_SIGNED else None
     if pos != len(payload):
         raise ValueError("trailing bytes in link")
+    n = P.count_params(P.Program(root))
+    if any(not 0 <= e.index < n for e in exposed) or any(not (0 <= r.a < n and 0 <= r.b < n) for r in ratios):
+        raise ValueError("constraint refers to a missing parameter")
+    if not mats or any(m >= len(MATERIALS) for m in mats) or selected >= len(MATERIALS):
+        raise ValueError("unknown material")
     return Link(
-        P.Program(root), tuple(exposed), tuple(ratios), mats, selected, mm, title, price, currency, sig
+        P.Program(root),
+        tuple(exposed),
+        tuple(ratios),
+        mats,
+        selected,
+        mm,
+        title,
+        price,
+        currency,
+        min_tip,
+        sig,
     )
 
 
@@ -284,6 +325,7 @@ def chair_link(prog: P.Program | None = None) -> Link:
         selected=1,
         mm_per_unit=500,
         title="Oslo chair",
+        min_tip_deg=8.0,
     )
 
 
@@ -301,12 +343,30 @@ def vectors(seed: int = 7) -> dict[str, Any]:
     seat_w = base.exposed[0].index
     vals[seat_w] = 2.0
     out_of_range = replace(base, program=P.with_params(base.program, vals))
+    tippy = Link(  # a tall column on a small foot, offset: it falls over as it stands
+        container.quantize(
+            P.Program(
+                P.Op(
+                    "union",
+                    P.Prim("cylinder", (0.12, 0.1), (0.0, -0.85, 0.0)),
+                    P.Prim("box", (0.3, 1.2, 0.3), (0.3, -0.2, 0.0)),
+                ),
+                "column",
+            )
+        ),
+        materials=(5,),
+        selected=5,
+        mm_per_unit=400,
+        title="Leaning column",
+        min_tip_deg=5.0,
+    )
     cases = []
     for name, link in (
         ("chair", base),
         ("priced", priced),
         ("signed", signed),
         ("out_of_range", out_of_range),
+        ("tippy", tippy),
     ):
         data = encode(link)
         checked = enforce(link)
@@ -326,6 +386,12 @@ def vectors(seed: int = 7) -> dict[str, Any]:
                 "price_cents": link.price_cents,
                 "currency": link.currency,
                 "signed": link.signature is not None,
+                "min_tip_deg": link.min_tip_deg,
+                "physics": physics.analyse(
+                    P.with_params(link.program, checked.values),
+                    link.mm_per_unit,
+                    MATERIALS[checked.selected],
+                ).to_dict(),
                 "enforced": {
                     "values": checked.values,
                     "flags": len(checked.flags),
