@@ -223,7 +223,7 @@ class Asset:
 
 def surface_points(fn: SDF, count: int, seed: int, res: int = 96) -> np.ndarray:
     vol = evaluate_grid(fn, res)
-    if vol.min() >= 0 or vol.max() <= 0:
+    if np.min(vol) >= 0 or np.max(vol) <= 0:
         raise ValueError("shape has no surface inside the bounds")
     verts, faces = marching_cubes(vol)
     tri = verts[faces]

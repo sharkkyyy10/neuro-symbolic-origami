@@ -21,7 +21,7 @@ def occupancy(fn: SDF, res: int = IOU_RES) -> np.ndarray:
 
 def surface_samples(vol: np.ndarray, count: int, seed: int) -> np.ndarray:
     """Uniform samples on the zero level set of a cell-centred grid (empty if there is none)."""
-    if vol.min() >= 0 or vol.max() <= 0:
+    if np.min(vol) >= 0 or np.max(vol) <= 0:
         return np.zeros((0, 3), dtype=np.float64)
     verts, faces = marching_cubes(vol)
     tri = verts[faces]

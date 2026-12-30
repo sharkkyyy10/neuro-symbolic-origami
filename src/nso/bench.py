@@ -152,7 +152,7 @@ def rasterise(verts: np.ndarray, faces: np.ndarray, res: int = RES) -> np.ndarra
 def mesh_baseline(fn: Any, res: int, bits: int = 12) -> tuple[int, np.ndarray]:
     """Marching cubes on a ``res^3`` sampling of the asset's field, vertices quantised, all zstd'd."""
     coarse = evaluate_grid(fn, res)
-    if coarse.min() >= 0 or coarse.max() <= 0:  # the shape vanished at this resolution
+    if np.min(coarse) >= 0 or np.max(coarse) <= 0:  # the shape vanished at this resolution
         return 8, np.zeros((RES, RES, RES), dtype=bool)
     verts, faces = marching_cubes(coarse)
     levels = (1 << bits) - 1

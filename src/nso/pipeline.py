@@ -66,7 +66,7 @@ def decoded_sdf(f: container.NsoFile) -> SDF:
 
 def mesh(fn: SDF, res: int) -> tuple[np.ndarray, np.ndarray]:
     vol = evaluate_grid(fn, res)
-    if vol.min() >= 0 or vol.max() <= 0:
+    if np.min(vol) >= 0 or np.max(vol) <= 0:
         raise ValueError("decoded field has no surface inside the bounds")
     return marching_cubes(vol)
 
