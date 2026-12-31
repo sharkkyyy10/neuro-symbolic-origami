@@ -1,20 +1,11 @@
-"""The comparison method: CAD-Recode v1.5 (Rukhovich et al., ICCV 2025), point cloud -> CadQuery code.
+"""CAD-Recode v1.5 (Rukhovich et al., ICCV 2025), point cloud -> CadQuery code.
 
 Follows the authors' demo: 256 farthest points from 8,192 surface samples of the part, centred on
 its box and scaled so the longest side spans [-1, 1]; greedy decoding, at most 768 new tokens. The
-code it returns lives in a [-100, 100] frame; ``FRAME`` maps that back onto ours.
-
-Runs in the CadQuery environment (Python 3.12) with torch and transformers 4.47.1.
+code it returns lives in a [-100, 100] frame. Run through ``generate.py``.
 """
 
 from __future__ import annotations
-
-import argparse
-import json
-import re
-import sys
-import time
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -22,7 +13,7 @@ from torch import nn
 from transformers import AutoTokenizer, PreTrainedModel, Qwen2ForCausalLM, Qwen2Model
 from transformers.modeling_outputs import CausalLMOutputWithPast
 
-FRAME = 0.5 / 100.0  # CAD-Recode units -> our normalised frame (longest half side 0.5)
+REVISION = "765e8cc315a1a77bd8c69ccd0b403bad20ce35e8"
 TO_RECODE = 2.0  # our frame -> theirs before the /100: longest side spans [-1, 1]
 
 
@@ -82,7 +73,7 @@ class CADRecode(Qwen2ForCausalLM):
             cache_position=cache_position,
         )
         return CausalLMOutputWithPast(
-            logits=self.lm_head(out[0]).float(), past_key_values=out.past_key_values
+            logits=self.lm_head(out[0][:, -1:]).float(), past_key_values=out.past_key_values
         )
 
     def prepare_inputs_for_generation(self, *args, **kwargs):
@@ -103,64 +94,28 @@ def farthest_points(pts: np.ndarray, k: int, g: np.random.Generator) -> np.ndarr
 
 def load() -> tuple[CADRecode, AutoTokenizer]:
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen2-1.5B", pad_token="<|im_end|>", padding_side="left")
-    model = CADRecode.from_pretrained("filapro/cad-recode-v1.5", torch_dtype="auto").eval()
+    model = CADRecode.from_pretrained("filapro/cad-recode-v1.5", revision=REVISION, torch_dtype="auto").eval()
     return model, tok
 
 
-def generate(model: CADRecode, tok: AutoTokenizer, surface: np.ndarray, seed: int) -> str:
+def cloud(surface: np.ndarray, seed: int) -> np.ndarray:
+    """256 farthest points of 8,192 surface samples, longest side spanning [-1, 1]."""
     g = np.random.default_rng(seed)
     pre = surface[g.choice(len(surface), size=8192, replace=False)] * TO_RECODE
-    pc = farthest_points(pre, 256, g).astype(np.float32)
-    ids = [tok.pad_token_id] * len(pc) + [tok("<|im_start|>")["input_ids"][0]]
-    mask = [-1] * len(pc) + [1]
+    return farthest_points(pre, 256, g).astype(np.float32)
+
+
+def generate(model: CADRecode, tok: AutoTokenizer, clouds: list[np.ndarray]) -> list[str]:
+    ids = [tok.pad_token_id] * 256 + [tok("<|im_start|>")["input_ids"][0]]
+    mask = [-1] * 256 + [1]
+    n, dev = len(clouds), model.device
     with torch.no_grad():
         out = model.generate(
-            input_ids=torch.tensor(ids).unsqueeze(0),
-            attention_mask=torch.tensor(mask).unsqueeze(0),
-            point_cloud=torch.tensor(pc).unsqueeze(0),
+            input_ids=torch.tensor([ids] * n, device=dev),
+            attention_mask=torch.tensor([mask] * n, device=dev),
+            point_cloud=torch.tensor(np.stack(clouds), device=dev),
             max_new_tokens=768,
             pad_token_id=tok.pad_token_id,
             do_sample=False,
         )
-    text = tok.batch_decode(out)[0]
-    begin = text.find("<|im_start|>") + len("<|im_start|>")
-    end = text.find("<|endoftext|>")
-    return text[begin : end if end >= 0 else None]
-
-
-ALLOWED = re.compile(r"^(import cadquery as cq|[\sA-Za-z0-9_.,()\[\]=+\-*/'\"]*)$")
-
-
-def safe(code: str) -> bool:
-    """The model's code is run only if it is plain CadQuery: no other imports, dunders or builtins."""
-    banned = ("__", "open", "exec", "eval", "os.", "sys.", "subprocess", "lambda", "getattr", "globals")
-    return all(ALLOWED.match(line) for line in code.splitlines()) and not any(b in code for b in banned)
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("data")
-    ap.add_argument("--ids", nargs="*")
-    ap.add_argument("--threads", type=int, default=8)
-    a = ap.parse_args()
-    torch.set_num_threads(a.threads)
-    data = Path(a.data)
-    ids = a.ids or [
-        i for lv in json.loads((data / "selection.json").read_text())["levels"].values() for i in lv["kept"]
-    ]
-    model, tok = load()
-    for pid in ids:
-        out = data / f"{pid}.recode.py"
-        if out.exists():
-            continue
-        z = np.load(data / f"{pid}.npz")
-        t = time.time()
-        code = generate(model, tok, z["surface"], seed=int.from_bytes(pid.encode()[:4], "little"))
-        out.write_text(code)
-        print(
-            f"{pid} {time.time() - t:.0f}s {len(code)} chars safe={safe(code)}", file=sys.stderr, flush=True
-        )
-
-
-if __name__ == "__main__":
-    main()
+    return tok.batch_decode(out[:, len(ids) :], skip_special_tokens=True)

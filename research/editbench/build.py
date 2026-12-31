@@ -1,9 +1,9 @@
 """Stage 1 of the edit test: rebuild Fusion 360 Gallery parts from their construction history.
 
 Runs in a separate environment with CadQuery and libigl (Python 3.12), not in the package venv.
-For each chosen part it writes one ``.npz`` with the original's samples and SDF grid, plus every
-edited original (one extrude distance or one hole/boss radius changed by 10, 25 or 50%) as a
-128^3 occupancy grid, and a JSON record of what was edited, in the normalised frame.
+For each chosen part it writes one ``.npz`` with the original's mesh, samples and SDF grid, and a
+JSON record of its edits in the normalised frame: one extrude distance or one circle radius changed
+by 10, 25 or 50%, each rebuilt here to check it is possible. ``refs.py`` turns them into volumes.
 
 A rebuilt part is kept only if its volume and bounding box match the values Fusion stored.
 """
@@ -34,7 +34,6 @@ from OCP.TColStd import TColStd_Array1OfInteger, TColStd_Array1OfReal
 HALF = 0.5  # the original's largest half extent after normalising, so +50% edits stay in bounds
 OCC_RES = 128
 SDF_RES = 128
-TOOL_RES = 64
 SCALES = (0.10, 0.25, 0.50)
 SUPPORTED = {"Line3D", "Arc3D", "Circle3D", "NurbsCurve3D"}
 
@@ -400,28 +399,22 @@ def process(pid: str, code: str, out_dir: str) -> dict[str, Any]:
             "points": pts.astype(np.float32),
             "sdf": d.astype(np.float32),
             "surface": surf.astype(np.float32),
+            "mesh_v": v.astype(np.float32),
+            "mesh_f": f.astype(np.int32),
             "sdf_grid": sdf_grid.astype(np.float32),
             "occupancy": np.packbits(occ.reshape(-1)),
         }
         edits = []
-        tool_grid = grid_points(TOOL_RES)
         for kind, target in choose_edits(design, g):
             rec = edit_record(design, kind, target, centre, scale)
-            eid = target if kind == "extrude" else rec["extrude"]
-            bb_d = float(np.linalg.norm(ghi - glo))
-            tv, tf = tess(tool_body(design, eid, max(1e-7, 1e-6 * bb_d)), centre, scale)
-            rec["tool_key"] = f"tool_{len(edits)}"
-            arrays[rec["tool_key"]] = np.packbits(inside(tv, tf, tool_grid))
             rec["results"] = []
             for s in SCALES:
                 key = f"edit_{len(edits)}_{int(s * 100)}"
                 try:
                     es = build(design, Edit(kind, target, s))
-                    ev, ef = tess(es, centre, scale)
-                    eo = inside(ev, ef, grid)
+                    ev, _ = tess(es, centre, scale)
                     if np.abs(ev).max() > 0.999:
                         raise Unsupported("edited part leaves the bounds")
-                    arrays[key] = np.packbits(eo)
                     rec["results"].append({"scale": s, "key": key, "ok": True})
                 except Exception as exc:
                     rec["results"].append({"scale": s, "ok": False, "reason": f"{type(exc).__name__}: {exc}"})
@@ -448,16 +441,23 @@ def main() -> None:
     ap.add_argument("--pool", type=int, default=3, help="candidates drawn per kept part")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--exclude", help="a selection.json whose parts must not be drawn")
     a = ap.parse_args()
     rows = pq.read_table(a.parquet, columns=["id", "code"]).to_pylist()
     g = np.random.default_rng(a.seed)
     by_level: dict[str, list[dict[str, str]]] = {"1": [], "2-3": [], "4+": []}
+    skip = set()
+    if a.exclude:
+        old = json.loads(Path(a.exclude).read_text())
+        skip = {t["id"] for lv in old["levels"].values() for t in lv["tried"]}
     for r in rows:
+        if r["id"] in skip:
+            continue
         d = json.loads(r["code"])
         by_level[level(len(extrudes(d)))].append(r)
     Path(a.out).mkdir(parents=True, exist_ok=True)
     quota = dict(zip(by_level, (int(q) for q in a.quota.split(",")), strict=True))
-    selection: dict[str, Any] = {"seed": a.seed, "quota": quota, "levels": {}}
+    selection: dict[str, Any] = {"seed": a.seed, "quota": quota, "excluded": len(skip), "levels": {}}
     with ProcessPoolExecutor(a.workers) as pool:
         for lv, items in by_level.items():
             order = g.permutation(len(items))

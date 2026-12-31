@@ -1,20 +1,19 @@
-"""Stage 2 for CAD-Recode: run its code, then apply every edit by the same fixed rule as ``ours.py``.
+"""Edits on model-written CadQuery: run the code, then apply every edit by the same fixed rule as ``ours.py``.
 
-The rule mirrors ours: an extrude edit goes to the extrude, box or cylinder whose axis lies along
-the edit direction (|cos| >= 0.9) and whose own solid overlaps the edited feature's region most
-(IoU >= 0.3); it gets the same absolute length change, at the end nearest the feature's moving end.
+The rule mirrors ours: an extrude edit goes to the extrude, cylinder, box side or sketched
+rectangle side that lies along the edit direction (|cos| >= 0.9) and whose own solid
+overlaps the edited feature's region most (IoU >= 0.3); it gets the same absolute length change, at
+the end nearest the feature's moving end.
 A radius edit goes to a sketch circle or cylinder on the circle's axis with a radius within a
-factor of two, scaled by the same factor. No candidate: the edit is unmatched.
+factor of two, scaled by the same factor. A dimension shared by several copies changes them all, as
+it does for our mirrored and repeated primitives. No candidate: the edit is unmatched.
 
-Calls are recorded and overridden by hooking CadQuery's ``_extrude``, ``box``, ``cylinder`` and
-``Sketch.circle``. Each part runs in its own subprocess with a timeout.
+Calls are recorded and overridden by hooking CadQuery's ``_extrude``, ``box``, ``cylinder``,
+``Sketch.circle`` and ``Sketch.rect``.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -23,11 +22,9 @@ import cadquery as cq
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build import grid_points, inside
-from recode import FRAME, safe
+from cadcode import FRAME
 
-OCC_RES = 128
-TOOL_RES = OCC_RES  # feature regions at the scoring grid; 64^3 misses small holes
+AXIS_SLACK = 2.0 / 128  # an axis this close counts as the same one, however small the circle
 _REGIONS: dict[int, np.ndarray] = {}
 ALIGN = 0.9
 MIN_OVERLAP = 0.3
@@ -38,7 +35,7 @@ class Hooks:
         self.calls: list[dict[str, Any]] = []
         self.overrides: dict[int, dict[str, Any]] = {}
         self.recording = True
-        self.sketch_circles: dict[int, list[int]] = {}
+        self.sketch_calls: dict[int, list[int]] = {}
 
     def next(self, kind: str, **info: Any) -> tuple[int, dict[str, Any]]:
         i = len(self.calls)
@@ -51,6 +48,7 @@ _extrude0 = cq.Workplane._extrude
 _box0 = cq.Workplane.box
 _cyl0 = cq.Workplane.cylinder
 _circle0 = cq.Sketch.circle
+_rect0 = cq.Sketch.rect
 
 
 def v(x: cq.Vector) -> list[float]:
@@ -61,12 +59,25 @@ def _extrude(self, distance=None, both=False, taper=None, upToFace=None, additiv
     plane = self.plane
     sketches = [o for o in self.objects if isinstance(o, cq.Sketch)]
     i, ov = H.next("extrude", origin=v(plane.origin), normal=v(plane.zDir), distance=distance, both=both)
-    for s in sketches:  # circles drawn in this sketch now have a world position
-        for c in H.sketch_circles.get(id(s), []):
-            x, y = H.calls[c]["local"]
-            H.calls[c]["centre"] = v(plane.toWorldCoords((x, y, 0)))
-            H.calls[c]["normal"] = v(plane.zDir)
-            H.calls[c]["extrude"] = i
+    for s in sketches:  # circles and rectangles drawn in this sketch now have a world position
+        for c in H.sketch_calls.get(id(s), []):
+            call = H.calls[c]
+            call["centres"] = [v(plane.toWorldCoords((x, y, 0))) for x, y in call["locals"]]
+            call["centre"] = call["centres"][0]
+            call["normal"] = v(plane.zDir)
+            call["axes"] = [v(plane.xDir), v(plane.yDir)]
+            call["extrude"] = i
+            if call["kind"] == "rect" and isinstance(distance, int | float):
+                w, h = (abs(d) for d in call["dims"])
+                z0, dz = (-abs(distance), 2 * abs(distance)) if both else (min(distance, 0), abs(distance))
+                call["tool"] = cq.Compound.makeCompound(
+                    [
+                        cq.Solid.makeBox(w, h, dz).moved(
+                            plane.location * cq.Location(cq.Vector(x - w / 2, y - h / 2, z0))
+                        )
+                        for x, y in call["locals"]
+                    ]
+                )
     solid = _extrude0(self, ov.get("distance", distance), both, taper, upToFace, additive)
     if "shift" in ov:
         solid = solid.translate(cq.Vector(*ov["shift"]))
@@ -106,57 +117,71 @@ def _cylinder(self, height, radius, direct=None, angle=360, centered=True, combi
     solids = [s.translate(cq.Vector(*ov["shift"])) if "shift" in ov else s for s in res.vals()]
     if H.recording:
         H.calls[i]["tool"] = cq.Compound.makeCompound(solids)
-        H.calls[i]["centre"] = v(solids[0].Center())
-        H.calls[i]["copies"] = len(solids)
+        H.calls[i]["centres"] = [v(o.Center()) for o in solids]
+        H.calls[i]["centre"] = H.calls[i]["centres"][0]
     return self._combineWithBase(solids, combine, clean)
 
 
+def _places(sketch) -> list[tuple[float, float]]:
+    """Where the next shape of a sketch lands: one place per pushed point, else the origin."""
+    locs = [
+        (o if isinstance(o, cq.Location) else cq.Location(o.Center())).toTuple()[0]
+        for o in (sketch._selection or [])
+    ]
+    return [(p[0], p[1]) for p in locs] or [(0.0, 0.0)]
+
+
 def _circle(self, r, mode="a", tag=None):
-    sel = self._selection or []
-    locs = [loc.toTuple()[0] for loc in sel if isinstance(loc, cq.Location)]
-    local = (locs[0][0], locs[0][1]) if len(locs) == 1 else (0.0, 0.0)
-    i, ov = H.next("circle", r=r, local=local, mode=mode, copies=max(1, len(sel)))
-    H.sketch_circles.setdefault(id(self), []).append(i)
+    i, ov = H.next("circle", r=r, locals=_places(self), mode=mode)
+    H.sketch_calls.setdefault(id(self), []).append(i)
     return _circle0(self, ov.get("r", r), mode, tag)
+
+
+def _rect(self, w, h, angle=0, mode="a", tag=None):
+    if angle:
+        return _rect0(self, w, h, angle, mode, tag)  # a turned rectangle has no aligned dimension
+    i, ov = H.next("rect", dims=[w, h], locals=_places(self), mode=mode, centered=True)
+    H.sketch_calls.setdefault(id(self), []).append(i)
+    w, h = ov.get("dims", [w, h])
+    if "shift" not in ov:
+        return _rect0(self, w, h, angle, mode, tag)
+    axes = np.array(ov["axes"])
+    dx, dy = axes @ np.array(ov["shift"])
+    kept = self._selection
+    self._selection = [cq.Location(cq.Vector(x + dx, y + dy, 0)) for x, y in _places(self)]
+    res = _rect0(self, w, h, angle, mode, tag)
+    self._selection = kept
+    return res
 
 
 cq.Workplane._extrude = _extrude
 cq.Workplane.box = _box
 cq.Workplane.cylinder = _cylinder
 cq.Sketch.circle = _circle
+cq.Sketch.rect = _rect
 
 
 def execute(code: str, overrides: dict[int, dict[str, Any]], recording: bool) -> cq.Shape:
-    H.calls, H.overrides, H.recording, H.sketch_circles = [], overrides, recording, {}
+    H.calls, H.overrides, H.recording, H.sketch_calls = [], overrides, recording, {}
     scope: dict[str, Any] = {"cq": cq}
     exec(code.replace("import cadquery as cq", ""), scope)
     return scope["r"].val()
 
 
-def occ(shape: cq.Shape, res: int) -> np.ndarray:
-    vs, fs = shape.tessellate(0.02, 0.1)  # recode units; 1e-4 of our frame
-    if not fs:
-        return np.zeros((res,) * 3, dtype=bool)
-    verts = np.array([[p.x, p.y, p.z] for p in vs]) * FRAME
-    return inside(verts, np.array(fs), grid_points(res)).reshape((res,) * 3)
+def occ(shape: cq.Shape) -> np.ndarray:
+    raise NotImplementedError("rescore.py supplies the part's fitted grid")
 
 
 def region(c: dict[str, Any]) -> np.ndarray:
     """A call's own solid as occupancy, cached for the current part."""
     key = id(c["tool"])
     if key not in _REGIONS:
-        _REGIONS[key] = occ(c["tool"], TOOL_RES)
+        _REGIONS[key] = occ(c["tool"])
     return _REGIONS[key]
 
 
-def iou(a: np.ndarray, b: np.ndarray) -> float:
-    u = int((a | b).sum())
-    return float((a & b).sum() / u) if u else 1.0
-
-
 def overlap(a: np.ndarray, b: np.ndarray) -> float:
-    """IoU, but 0 when either side is empty: two empty regions must not count as a match."""
-    return iou(a, b) if a.any() and b.any() else 0.0
+    raise NotImplementedError("rescore.py supplies the part's cell volumes")
 
 
 # ---------------------------------------------------------------- the matching rule
@@ -168,6 +193,8 @@ def feature_axes(c: dict[str, Any]) -> list[tuple[int, np.ndarray]]:
         return [(0, np.array(c["normal"]))]
     if c["kind"] == "box":
         return [(j, np.array(c["axes"][j])) for j in range(3)]
+    if c["kind"] == "rect":
+        return [(j, np.array(c["axes"][j])) for j in range(2)]
     if c["kind"] == "cylinder":
         return [(0, np.array(c["axis"]))]
     return []
@@ -206,20 +233,22 @@ def extrude_override(
             return {"distance": d + sd * g}
         return {"distance": d + sd * g, "shift": list(-dirn * g)}
     dims = list(c["dims"])
-    k = j if c["kind"] == "box" else 0
+    k = j if c["kind"] in ("box", "rect") else 0
     centred = c["centered"] if isinstance(c["centered"], bool) else c["centered"][k]
     if not centred:
         return None  # CAD-Recode does not emit corner-anchored solids; skip rather than guess
     axis_n = axis * float(np.sign(axis @ n))
-    centre = np.array(c["centre"]) * FRAME
+    centre = (
+        np.array(c["tool"].Center().toTuple()) if c["kind"] == "rect" else np.array(c["centre"])
+    ) * FRAME
     half = abs(dims[k]) * FRAME / 2
     if both:
         dims[k] = abs(dims[k]) + 2 * g
-        return {"dims": dims}
+        return {"dims": dims, "axes": c.get("axes")}
     ends = (centre + axis_n * half, centre - axis_n * half)
     side = axis_n if np.linalg.norm(ends[0] - far) <= np.linalg.norm(ends[1] - far) else -axis_n
     dims[k] = abs(dims[k]) + g
-    return {"dims": dims, "shift": list(side * g / 2)}
+    return {"dims": dims, "shift": list(side * g / 2), "axes": c.get("axes")}
 
 
 def match_extrude(calls: list[dict[str, Any]], rec: dict[str, Any], tool: np.ndarray, s: float):
@@ -249,23 +278,19 @@ def match_radius(calls: list[dict[str, Any]], rec: dict[str, Any], tool: np.ndar
     r0 = rec["radius"]
     best = None
     for i, c in enumerate(calls):
-        if c["kind"] == "circle" and "centre" in c and c["copies"] == 1:
-            axis, centre, radius = np.array(c["normal"]), np.array(c["centre"]) * FRAME, abs(c["r"]) * FRAME
+        if c["kind"] == "circle" and "centres" in c:
+            axis, radius = np.array(c["normal"]), abs(c["r"]) * FRAME
             body = calls[c["extrude"]] if "tool" in calls[c["extrude"]] else None
-        elif c["kind"] == "cylinder" and c.get("copies", 1) == 1:
-            axis, centre, radius = (
-                np.array(c["axis"]),
-                np.array(c["centre"]) * FRAME,
-                abs(c["dims"][1]) * FRAME,
-            )
+        elif c["kind"] == "cylinder" and "centres" in c:
+            axis, radius = np.array(c["axis"]), abs(c["dims"][1]) * FRAME
             body = c if "tool" in c else None
         else:
             continue
         if abs(float(axis @ n)) < ALIGN or body is None:
             continue
-        d = c0 - centre
-        off = float(np.linalg.norm(d - (d @ axis) * axis))
-        if off > max(0.5 * r0, 2.0 / TOOL_RES) or not 0.5 * r0 <= radius <= 2.0 * r0:
+        d = c0 - np.array(c["centres"]) * FRAME  # one row per copy; the nearest one counts
+        off = float(np.linalg.norm(d - np.outer(d @ axis, axis), axis=1).min())
+        if off > max(0.5 * r0, AXIS_SLACK) or not 0.5 * r0 <= radius <= 2.0 * r0:
             continue
         score = overlap(region(body), tool)
         if best is None or score > best[0]:
@@ -278,90 +303,3 @@ def match_radius(calls: list[dict[str, Any]], rec: dict[str, Any], tool: np.ndar
         {"r": c["r"] * (1 + s)} if c["kind"] == "circle" else {"dims": [c["dims"][0], c["dims"][1] * (1 + s)]}
     )
     return {i: ov}, f"{c['kind']} radius (overlap {score:.2f})"
-
-
-def one(data: Path, pid: str) -> None:
-    code = (data / f"{pid}.recode.py").read_text()
-    meta = json.loads((data / f"{pid}.json").read_text())
-    z = np.load(data / f"{pid}.npz")
-    tools = np.load(data / f"{pid}.tools.npz")
-    info: dict[str, Any] = {"id": pid, "variant": "recode", "chars": len(code), "edits": []}
-    arrays: dict[str, np.ndarray] = {}
-    calls: list[dict[str, Any]] = []
-    try:
-        if not safe(code):
-            raise ValueError("code failed the safety screen")
-        shape = execute(code, {}, recording=True)
-        calls = H.calls
-        rec_occ = occ(shape, OCC_RES)
-        arrays["rec"] = np.packbits(rec_occ.reshape(-1))
-        ref = np.unpackbits(z["occupancy"])[: OCC_RES**3].astype(bool).reshape((OCC_RES,) * 3)
-        info.update(ok=True, iou=iou(rec_occ, ref), calls=[c["kind"] for c in calls])
-    except Exception as exc:
-        info.update(ok=False, iou=0.0, reason=f"{type(exc).__name__}: {exc}"[:300])
-    for i, rec in enumerate(meta["edits"]):
-        tool = np.unpackbits(tools[f"tool_{i}"])[: TOOL_RES**3].astype(bool).reshape((TOOL_RES,) * 3)
-        for res in rec["results"]:
-            key = f"edit_{i}_{int(res['scale'] * 100)}"
-            row: dict[str, Any] = {"edit": i, "kind": rec["kind"], "scale": res["scale"], "key": key}
-            if not res["ok"]:
-                row["status"] = "original edit failed"
-            elif not info["ok"]:
-                row.update(status="unmatched", match="no valid program")
-            else:
-                fn = match_extrude if rec["kind"] == "extrude" else match_radius
-                ov, why = fn(calls, rec, tool, res["scale"])
-                row["match"] = why
-                if ov is None:
-                    row["status"] = "unmatched"
-                else:
-                    try:
-                        arrays[key] = np.packbits(
-                            occ(execute(code, ov, recording=False), OCC_RES).reshape(-1)
-                        )
-                        row["status"] = "edited"
-                    except Exception as exc:
-                        row.update(status="edit failed to rebuild", reason=str(exc)[:200])
-            info["edits"].append(row)
-    np.savez_compressed(data / f"{pid}.recode.npz", **arrays)
-    (data / f"{pid}.recode.json").write_text(json.dumps(info, indent=1))
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("data")
-    ap.add_argument("--one")
-    ap.add_argument("--timeout", type=int, default=900)
-    a = ap.parse_args()
-    data = Path(a.data)
-    if a.one:
-        one(data, a.one)
-        return
-    ids = [
-        i for lv in json.loads((data / "selection.json").read_text())["levels"].values() for i in lv["kept"]
-    ]
-    for pid in ids:
-        if (data / f"{pid}.recode.json").exists() or not (data / f"{pid}.recode.py").exists():
-            continue
-        try:
-            subprocess.run(
-                [sys.executable, __file__, str(data), "--one", pid], timeout=a.timeout, check=False
-            )
-        except subprocess.TimeoutExpired:
-            (data / f"{pid}.recode.json").write_text(
-                json.dumps(
-                    {
-                        "id": pid,
-                        "variant": "recode",
-                        "ok": False,
-                        "iou": 0.0,
-                        "reason": "timeout",
-                        "edits": [],
-                    }
-                )
-            )
-        print(pid, file=sys.stderr, flush=True)
-
-
-if __name__ == "__main__":
-    main()

@@ -1,10 +1,10 @@
 """Score stored recoveries and their edits on each part's fitted grid (see ``fitgrid.py``).
 
 The recovered programs and the matching rules of ``ours.py`` and ``recode_edit.py`` are unchanged;
-only the grid that measures overlap is. Our programs need the project environment, CAD-Recode's
-code the CadQuery one. ``recode`` runs each part in its own process, with a timeout.
+only the grid that measures overlap is. Our programs need the project environment, the models'
+code the CadQuery one. Everything runs each part in its own process, with a timeout.
 
-usage: rescore.py field|direct|recode DATA OUT [--workers N] [--one ID]
+usage: rescore.py field|direct|recode|cadrille|reasoner DATA OUT [--workers N] [--one ID]
 """
 
 from __future__ import annotations
@@ -21,6 +21,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fitgrid
+from cadcode import safe
+
+OURS = ("field", "direct")
 
 
 def our_side(old: dict[str, Any], e: np.ndarray, w: np.ndarray):
@@ -34,7 +37,7 @@ def our_side(old: dict[str, Any], e: np.ndarray, w: np.ndarray):
     pts = torch.from_numpy(fitgrid.points(e))
     prog = P.from_json(old["program"])
 
-    def occupancy(p: P.Program, res: int = 0) -> np.ndarray:
+    def occupancy(p: P.Program) -> np.ndarray:
         with torch.no_grad():
             return torch.cat([P.sdf(p, c) for c in pts.split(262_144)]).numpy() < 0
 
@@ -49,10 +52,10 @@ def our_side(old: dict[str, Any], e: np.ndarray, w: np.ndarray):
 
 
 def recode_side(code: str, e: np.ndarray, w: np.ndarray):
-    """(recovered occupancy, edit function) for CAD-Recode's code."""
+    """(recovered occupancy, edit function) for a model's CadQuery code."""
     import recode_edit as R
 
-    def occ(shape: Any, res: int = 0) -> np.ndarray:
+    def occ(shape: Any) -> np.ndarray:
         vs, fs = shape.tessellate(0.02, 0.1)
         if not fs:
             return np.zeros(fitgrid.RES**3, dtype=bool)
@@ -60,7 +63,7 @@ def recode_side(code: str, e: np.ndarray, w: np.ndarray):
 
     R.occ = occ
     R.overlap = lambda a, b: fitgrid.iou(a, b, w)
-    if not R.safe(code):
+    if not safe(code):
         raise ValueError("code failed the safety screen")
     rec_occ = occ(R.execute(code, {}, recording=True))
     calls = R.H.calls
@@ -81,8 +84,8 @@ def one(method: str, data: Path, out: Path, pid: str) -> None:
     arrays: dict[str, np.ndarray] = {}
     edit = None
     try:
-        if method == "recode":
-            code = (data / f"{pid}.recode.py").read_text()
+        if method not in OURS:
+            code = (data / f"{pid}.{method}.py").read_text()
             info["chars"] = len(code)
             rec_occ, edit = recode_side(code, e, w)
         else:
@@ -119,7 +122,7 @@ def one(method: str, data: Path, out: Path, pid: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("method", choices=["field", "direct", "recode"])
+    ap.add_argument("method", choices=[*OURS, "recode", "cadrille", "reasoner"])
     ap.add_argument("data", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--workers", type=int, default=3)
@@ -131,7 +134,7 @@ def main() -> None:
         return
     sel = json.loads((a.out / "selection.json").read_text())
     ids = [i for lv in sel["levels"].values() for i in lv["kept"]]
-    src = "recode.py" if a.method == "recode" else f"{a.method}.json"
+    src = f"{a.method}.json" if a.method in OURS else f"{a.method}.py"
     todo = [
         i for i in ids if (a.data / f"{i}.{src}").exists() and not (a.out / f"{i}.{a.method}.json").exists()
     ]

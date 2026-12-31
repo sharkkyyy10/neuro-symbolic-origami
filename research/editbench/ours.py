@@ -5,8 +5,8 @@ and ``direct`` (no field: the search reads the part's exact SDF grid through tri
 
 The matching rule sees only the edit's description (feature direction, extent, the feature's own
 region, circle centre and radius) and the recovered program, never the edited original.
-Output per part and variant: ``{id}.{variant}.npz`` (occupancy of the recovered and every edited
-recovered program) and ``{id}.{variant}.json`` (bytes, timings, what each edit was matched to).
+This script only fits: it writes ``{id}.{variant}.json`` (program, bytes, timings).
+``rescore.py`` applies the edits and measures them.
 """
 
 from __future__ import annotations
@@ -24,13 +24,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from nso import bench, container, metrics, neural, search
+from nso import bench, container, neural, search
 from nso import program as P
 from nso.pipeline import field_fn
 from nso.sdf import Tensor, rotation_matrix
-from nso.shapes import OCC_RES, Asset
+from nso.shapes import Asset
 
-TOOL_RES = OCC_RES  # feature regions at the scoring grid; 64^3 misses small holes
+AXIS_SLACK = 2.0 / 128  # an axis this close counts as the same one, however small the circle
 ALIGN = 0.9  # |cos| between a primitive axis and the edit direction
 MIN_OVERLAP = 0.3  # IoU between a primitive's region and the edited feature's region
 PERM = {0: (1, 0, 2), 1: (0, 1, 2), 2: (0, 2, 1)}
@@ -38,16 +38,11 @@ LENGTH_DIMS = {"box": (0, 1, 2), "round_box": (0, 1, 2), "cylinder": (None, 1, N
 RADIUS_DIMS = {"cylinder": (0,), "capsule": (0,), "cone": (0, 1)}
 
 
-def unpack(bits: np.ndarray, res: int) -> np.ndarray:
-    return np.unpackbits(bits)[: res**3].astype(bool).reshape((res,) * 3)
-
-
-def load(path: Path) -> tuple[Asset, np.ndarray, dict[str, Any], Any]:
+def load(path: Path) -> tuple[Asset, np.ndarray, dict[str, Any]]:
     z = np.load(path)
     meta = json.loads(path.with_suffix(".json").read_text())
-    occ = unpack(z["occupancy"], OCC_RES)
-    asset = Asset(meta["id"], 0, z["points"], z["sdf"], z["surface"], occ, "")
-    return asset, z["sdf_grid"], meta, z
+    asset = Asset(meta["id"], 0, z["points"], z["sdf"], z["surface"], z["sdf_grid"] < 0, "")
+    return asset, z["sdf_grid"], meta
 
 
 def grid_fn(grid: np.ndarray):
@@ -62,8 +57,12 @@ def grid_fn(grid: np.ndarray):
     return fn
 
 
-def occupancy(prog: P.Program, res: int = OCC_RES) -> np.ndarray:
-    return metrics.occupancy(lambda p: P.sdf(prog, p), res)
+def occupancy(prog: P.Program) -> np.ndarray:
+    raise NotImplementedError("rescore.py supplies the part's fitted grid")
+
+
+def overlap(a: np.ndarray, b: np.ndarray) -> float:
+    raise NotImplementedError("rescore.py supplies the part's cell volumes")
 
 
 # ---------------------------------------------------------------- the program's leaves
@@ -103,11 +102,6 @@ def swap(node: P.Node, old: P.Prim, new: P.Prim) -> P.Node:
     return node
 
 
-def overlap(a: np.ndarray, b: np.ndarray) -> float:
-    """IoU, but 0 when either side is empty: two empty regions must not count as a match."""
-    return metrics.iou(a, b) if a.any() and b.any() else 0.0
-
-
 _REGIONS: dict[int, np.ndarray] = {}
 
 
@@ -115,7 +109,7 @@ def region(prim: P.Prim, chain: tuple[P.Node, ...]) -> np.ndarray:
     """A primitive's own occupancy, with its mirror and repeat copies; cached for the current part."""
     key = id(prim)
     if key not in _REGIONS:
-        _REGIONS[key] = occupancy(P.Program(wrap(prim, chain)), TOOL_RES)
+        _REGIONS[key] = occupancy(P.Program(wrap(prim, chain)))
     return _REGIONS[key]
 
 
@@ -192,7 +186,7 @@ def edit_radius(
         d = c - np.array(prim.pos)
         off = float(np.linalg.norm(d - (d @ a) * a))
         radius = max(abs(prim.dims[i]) for i in RADIUS_DIMS[prim.kind])
-        if off > max(0.5 * r, 2.0 / TOOL_RES) or not 0.5 * r <= radius <= 2.0 * r:
+        if off > max(0.5 * r, AXIS_SLACK) or not 0.5 * r <= radius <= 2.0 * r:
             continue
         score = overlap(region(prim, chain), tool)
         if best is None or score > best[0]:
@@ -216,7 +210,7 @@ def run(path: str, variant: str, threads: int) -> dict[str, Any]:
     out_json = p.with_suffix(f".{variant}.json")
     if out_json.exists():
         return json.loads(out_json.read_text())
-    asset, grid, meta, _z = load(p)
+    asset, grid, meta = load(p)
     cfg = bench.full_config()
     t0 = time.time()
     if variant == "field":
@@ -233,49 +227,22 @@ def run(path: str, variant: str, threads: int) -> dict[str, Any]:
             "variant": variant,
             "ok": False,
             "reason": str(exc),
-            "iou": 0.0,
             "bytes": 0,
-            "edits": [],
         }
-        np.savez_compressed(p.with_suffix(f".{variant}.npz"))
         out_json.write_text(json.dumps(info_fail, indent=1))
         return info_fail
     prog = container.quantize(result.program)
     data = container.encode(container.NsoFile(prog, None))
     t2 = time.time()
-    _REGIONS.clear()
-    tools = np.load(p.with_suffix(".tools.npz"))
-    rec_occ = occupancy(prog)
-    arrays = {"rec": np.packbits(rec_occ.reshape(-1))}
     info: dict[str, Any] = {
         "id": meta["id"],
         "variant": variant,
         "bytes": len(data),
         "params": P.count_params(prog),
-        "iou": metrics.iou(rec_occ, asset.occupancy),
         "fit_seconds": t1 - t0,
         "search_seconds": t2 - t1,
         "program": P.to_json(prog),
-        "edits": [],
     }
-    for i, rec in enumerate(meta["edits"]):
-        tool = unpack(tools[f"tool_{i}"], TOOL_RES)
-        for res in rec["results"]:
-            key = f"edit_{i}_{int(res['scale'] * 100)}"
-            row = {"edit": i, "kind": rec["kind"], "scale": res["scale"], "key": key}
-            if not res["ok"]:
-                row.update(status="original edit failed")
-            else:
-                fn_edit = edit_extrude if rec["kind"] == "extrude" else edit_radius
-                edited, why = fn_edit(prog, rec, tool, res["scale"])
-                row["match"] = why
-                if edited is None:
-                    row.update(status="unmatched")
-                else:
-                    arrays[key] = np.packbits(occupancy(edited).reshape(-1))
-                    row.update(status="edited")
-            info["edits"].append(row)
-    np.savez_compressed(p.with_suffix(f".{variant}.npz"), **arrays)
     out_json.write_text(json.dumps(info, indent=1))
     return info
 
@@ -296,7 +263,7 @@ def main() -> None:
     with ProcessPoolExecutor(a.workers) as pool:
         for info in pool.map(run, *zip(*jobs, strict=False)):
             print(
-                f"{info['id']} {info['variant']}: {info['bytes']} B, IoU {info['iou']:.3f}",
+                f"{info['id']} {info['variant']}: {info['bytes']} B",
                 file=sys.stderr,
                 flush=True,
             )
