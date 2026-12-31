@@ -1,0 +1,178 @@
+% Workshop draft, anonymous. Every number comes from figures.py.
+\documentclass[9pt,twocolumn]{extarticle}
+\usepackage[a4paper,margin=17mm,top=18mm,bottom=18mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{times,graphicx,booktabs,amsmath,caption,microtype,xcolor,pgfplots}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.17}
+\captionsetup{font=small,labelfont=bf,skip=3pt}\setlength{\textfloatsep}{9pt}\setlength{\parskip}{0pt}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{0pt}{7pt plus 2pt}{2pt}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{3pt}{-0.6em}{\normalfont\normalsize\bfseries}}\makeatother
+\definecolor{add}{RGB}{0,114,178}\definecolor{rem}{RGB}{213,94,0}
+\renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\input{numbers}
+\makeatletter\newcommand{\tableinput}[1]{\@@input #1 }\makeatother
+\title{\vspace{-8mm}\bfseries Edit Agreement: Does a Recovered CAD Program\\Change Like the Original?}
+\author{Anonymous submission}\date{}
+\begin{document}
+\maketitle
+\suppressfloats[t]
+\begin{abstract}\noindent
+Methods that recover CAD programs from shapes are ranked mostly by how well the result overlaps the target. The point of a program,
+though, is that someone can change it. We take parts whose construction history is recorded, change one dimension in the original and
+the matching dimension in the recovered program, and score only the material that changed. On \Edits{} edits of \PartsEdited{} human-designed
+parts, three released models and a primitive search reach an edit agreement of \PriAgree{} to \CadAgree{} out of 1. We expected overlap to
+say little about this and were wrong: across parts it is a fair predictor (Spearman \CadRhoVal{} to \RecRhoVal{}). Two things do not show up in overlap.
+Models that differ clearly in overlap do not differ measurably in edit agreement. And the released models do poorly on the depth of cuts: even the best
+single-dimension change in each program, chosen with the answer in hand, averages \RecBestCut{} for each of them, against \PriBestCut{} for the primitive search, which can subtract. A
+warning comes with this: our fixed matching rule alone put those models at \CadCutDepth{} to \RecCutDepth, so an edit test should report such an upper bound next to its rule.
+\end{abstract}
+
+\section{Introduction}
+Recovering a CAD program from a scan or mesh is worth the trouble because a program can be edited: make the hole wider, the
+plate thicker. Recent models write such programs well enough to overlap the target closely~\cite{cadrecode,cadrille,cadreasoner}, and overlap
+is what they are mainly compared on. Two programs can fill the same space and still respond differently to a change. In
+Figure~\ref{fig:example} the original cuts a pocket into a solid. The recovered program builds the same shape from a plug inside a taller body with a hole
+through it. No step in it cuts a pocket, and the pocket gets deeper only if someone sees that the plug should be shorter.
+
+
+\begin{figure}[!hb]\centering
+\includegraphics[width=0.86\columnwidth]{example_original}\\[1mm]
+{\small Original, cut 50\% deeper}\\[2mm]
+\includegraphics[width=0.86\columnwidth]{example_model}\\[1mm]
+{\small Recovered program (shape IoU \ExampleIoU), as our rule leaves it}
+\caption{Cross-section of one test part. \textcolor{rem}{Orange}: material the edit removes. The recovered shape is nearly
+identical but built by adding material, and our matching rule finds no counterpart to the cut. Shortening one solid gives an agreement of \ExampleBest.}\label{fig:example}\end{figure}
+
+We measure this directly. Our contributions are a score, \emph{edit agreement}, that compares only the material an edit adds or removes; a
+test set of edits taken from recorded construction histories, including cuts; an upper bound that separates what a program cannot do from what a matching rule misses; and a comparison of three released models and one search method
+under a single matching rule, with the main analyses fixed before the test parts were run.
+
+\begin{table*}[t]\centering\small
+\begin{tabular}{lccccccc}\toprule
+& \multicolumn{3}{c}{Shape, before editing} & \multicolumn{4}{c}{Edits}\\\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Method & Mean IoU & Median & Valid (of \Parts) & Agreement & Matched & Agreement if matched & Made worse\\\midrule
+\tableinput{table_main}\bottomrule\end{tabular}
+\caption{Shape overlap and edit agreement on \Edits{} edits. \emph{Made worse}: the edit failed to rebuild, or left the program further from the edited original than
+not editing. Brackets: 95\% intervals.}\label{tab:main}\end{table*}
+
+\section{Related work}
+\paragraph{Editing recovered models.} Others have edited recovered CAD before us. MiCADangelo~\cite{micadangelo} moves one sketch point in recovered and
+in reference models and compares the resulting solids, on 1{,}000 parts made by extruding one sketch. ABRA-CAD~\cite{abracad} raises one dimension of a
+reference part by 10\%, its largest through hole or its main extent, makes the same edit in recovered programs on 150 parts, and
+reports the share that pass three checks. InverseCSG~\cite{inversecsg} shows edited results without scoring them. We differ in taking edits from recorded
+multi-step histories, so that any extrusion or circle can be edited, in giving a graded score on the changed material alone,
+and in asking how that score relates to overlap.
+\paragraph{Editability of CAD in general.} HistCAD~\cite{histcad} tests whether predicted sketch constraints preserve stated relations when a
+dimension changes, within a given construction history.
+\paragraph{Recovery models.} CAD-Recode~\cite{cadrecode} maps a point cloud to CadQuery code. cadrille~\cite{cadrille} adds other inputs and
+reinforcement learning. CADReasoner~\cite{cadreasoner} refines its own program over several steps.
+
+\section{The test}
+\paragraph{Parts.} We use the test split of the Fusion 360 Gallery reconstruction set~\cite{fusion}, 1{,}725 parts designed by people and stored with
+their sketch-and-extrude history. We drew \Parts{} at random within three levels: 67 with one extrusion, 67 with two or three, and 66 with four or more.
+A part is used only if our rebuild matches the stored volume and bounding box within 0.2\%; 31 of 400 candidates failed, mostly on open sketch loops
+or a mismatch with Fusion.
+\paragraph{Edits.} For each part we pick up to two extrusion distances and one circle radius at random and raise each by 10, 25 and 50\%. The edited original is
+the history rebuilt with that one number changed. We drop \NullEdits{} edits that leave the part unchanged (IoU above 0.995), often a cut that
+already goes right through, and \FailedOriginals{} that fail to rebuild. This leaves \Edits{} edits on \PartsEdited{} parts.
+\paragraph{Matching.} One fixed rule finds the dimension to change, from the edit's description and the recovered program only. An extrusion edit goes to a
+dimension along the same direction whose own solid best overlaps the edited feature (at least 0.3 IoU), and changes it by the same length at the same end. A
+radius edit goes to the circle or cylinder on the same axis with the closest radius, within a factor of two, scaled by the same factor. If nothing
+qualifies, the edit is unmatched.
+\paragraph{Upper bound.} A rule can miss a dimension that would have worked. For every distance edit that scores under 0.5 we therefore also try each dimension of the program along the edit direction,
+grown or shrunk by the length of the edit at either end, and keep the best agreement. This uses the answer, so it bounds what one number can do and is not a score.
+\paragraph{Score.} Let $A$ and $R$ be the material an edit adds to and removes from the original, and $A'$ and $R'$ the same for the recovered program. Then
+\[\text{agreement}=\frac{|A\cap A'|+|R\cap R'|}{|A\cup A'|+|R\cup R'|}.\]
+It is 1 when both edits change the same material, and 0 when the edit is unmatched, fails to rebuild, or the method returned no valid program. IoU after the edit
+would mostly restate the overlap before it, since most of the part does not change.
+\paragraph{Grid.} Many parts are thin plates. On a uniform $128^3$ grid two parts of our 50-part pilot contained no cell centre at all. We fit a
+$160^3$ grid to each part, with 96 cells per axis across the box of the original and its edited versions and growing cells outside it, and weight cells by volume.
+\paragraph{Methods.} CAD-Recode v1.5 and the reinforcement-learning checkpoint of cadrille read the same 256 points and decode greedily. The point-cloud checkpoint
+of CADReasoner runs three greedy steps, and we keep the program closest to the input; its authors also draw four samples per step. \emph{Primitive search} is our own
+baseline: a search that combines boxes, cylinders and other primitives by union and difference. It reads an exact distance grid, more than the models see,
+so this is not a contest under equal conditions.
+\paragraph{Protocol.} We developed the test on a separate 50-part pilot and wrote down parts, rule, scores and analyses 1 to 3 below before running any method on the test
+parts. Intervals are 95\% bootstrap intervals over parts.
+
+
+\section{Results}
+\paragraph{1. Agreement is moderate, and ties where overlap does not.} Table~\ref{tab:main} gives the main numbers. About a quarter of edits find no matching dimension in the released models,
+a third in the primitive search. cadrille has a higher mean IoU than CAD-Recode; the paired difference, CAD-Recode minus cadrille, is \DRecCadIoU. The same difference in edit agreement is
+\DRecCadAgree. The other pairs of released models show the same pattern: overlap separates them, edit agreement does not. The test could still miss
+differences of a few hundredths.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=58mm,xlabel={Shape IoU before editing},ylabel={Mean edit agreement},xmin=0,xmax=1.02,ymin=-0.03,ymax=1.03,
+tick label style={font=\footnotesize},label style={font=\small},axis lines=left,grid=major,grid style={gray!20}]
+\addplot[only marks,mark=*,mark size=1.3pt,color=add,opacity=0.45,draw opacity=0] table[x=iou,y=agree]{scatter_cadrille.dat};
+\end{axis}\end{tikzpicture}
+\caption{Each dot is one part, for cadrille. Low overlap mostly means poor edits. High overlap leaves the outcome open.}\label{fig:scatter}\end{figure}
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccccc}\toprule
+& \multicolumn{3}{c}{Extrusions} & \multicolumn{3}{c}{Operation} & \multicolumn{2}{c}{Edited}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Method & 1 & 2--3 & 4+ & New & Join & Cut & Dist. & Rad.\\\midrule
+\tableinput{table_breakdown}\bottomrule\end{tabular}
+\caption{Mean edit agreement by the original's complexity, by the operation of the edited feature, and by what was edited. Edits: \NNewBody{} new body, \NJoin{} join, \NCut{} cut.}\label{tab:break}\end{table}
+
+\paragraph{2. Overlap predicts agreement, with exceptions at the top.} We expected a weak link. It is not weak: across parts, Spearman's correlation between shape IoU and mean agreement is
+\RecRho{} for CAD-Recode, \CadRho{} for cadrille, \ReaRho{} for CADReasoner and \PriRho{} for primitive search. Overlap is therefore a reasonable stand-in when comparing
+\emph{parts}. It is not a guarantee (Figure~\ref{fig:scatter}). On parts with an IoU of at least 0.9, agreement averages \PriHighVal{} to \RecHighVal, and \RecHighBad{} to \PriHighBad{} of edits
+score under 0.5. At 0.95 and above, the range is \PriTopVal{} to \RecTopVal.
+
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}\toprule
+Method & Main & Before fix & Strict & Resolved & Attached\\\midrule
+\tableinput{table_checks}\bottomrule\end{tabular}
+\caption{Mean edit agreement under other choices. \emph{Before fix}: the first radius rule. \emph{Strict}: feature overlap of at least 0.5 to match. \emph{Resolved}: without parts whose volume the grid
+gets wrong by over 10\%. \emph{Attached}: without the \LooseEdits{} edits that detach a piece of the original.}\label{tab:checks}\end{table}
+
+\begin{table*}[t]\centering\small
+\begin{tabular}{lcccc}\toprule
+& \multicolumn{2}{c}{All distance edits} & \multicolumn{2}{c}{Depth of a cut}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Matching rule & Best single dimension & Matching rule & Best single dimension\\\midrule
+\tableinput{table_bound}\bottomrule\end{tabular}
+\caption{Edit agreement on distance edits, by the matching rule and by the best single dimension in each program (an upper bound). Cut depth: \CutDepthN{} edits on \CutDepthParts{} parts.}\label{tab:bound}\end{table*}
+
+\paragraph{3. The released models do poorly on the depth of cuts.} Agreement falls steadily with the number of extrusions (Table~\ref{tab:break}), and the size of the edit matters little. The largest gap is between operations. When the depth of a cut
+is edited, the rule scores the released models at \CadCutDepth{} to \RecCutDepth{} and the primitive search at \PriCutDepth{} (Table~\ref{tab:bound}). Much of that is the rule: it looks for a solid where the cut is, and in these programs the number that works often
+belongs to the solid next to it. The upper bound lifts the released models to \RecBestCut{} each and the primitive search to \PriBestCut. The gap stays: primitive search minus CAD-Recode is \RecCutGap, minus cadrille \CadCutGap{} and
+minus CADReasoner \ReaCutGap. One difference between them is plain in the code. Across all 600 programs from the released models, none calls a cut; they subtract only inside a sketch, where a hole shares the length of the solid around it. We have not separated this from
+cuts that the models miss altogether. This is a small sample, \CutDepthParts{} parts.
+
+The upper bound leaves the first two results in place. Over all distance edits the four methods reach \RecBestDist{} to \CadBestDist{} with no measurable difference between any two, and the correlation with shape IoU is \CadBestRho{} to \PriBestRho. The rule was hardest on our own baseline,
+which rises from \PriRuleDist{} to \PriBestDist.
+
+\paragraph{4. What goes wrong on good shapes (exploratory).} Low scores might come from the measure itself: a face that is slightly off could make a small edit miss. On parts with an IoU of at least 0.9,
+only \ReaHighOff{} to \CadHighOff{} of edits change the right amount of material in the wrong place. More often the rule finds no dimension (\RecHighUnm{} to \PriHighUnm). For distance edits on these parts, the upper bound cuts the share that scores under 0.5 to \PriBestHighBad{} to \CadBestHighBad.
+
+
+\section{Checks and limits}
+\paragraph{A change after the first scoring.} Our first radius rule ranked circles by how well their whole feature overlapped the edited one. In a tube drawn as two circles, these tie, so an edit of the bore could go to the outer wall. We found this after
+scoring the test parts, changed the rule for every method, and ran no model again. No mean moved by more than 0.01 (Table~\ref{tab:checks}). The stricter overlap threshold lowers the primitive search most and
+puts it below all three released models, so its rank depends on the rule.
+\paragraph{Design intent.} The data does not record which sketches were tied to which faces. An edited original changes one number and leaves the rest where it was, and a designer's own model might have carried other features
+along. In \LooseEdits{} edits this detaches a piece of the original; leaving them out changes nothing of note.
+\paragraph{Matching.} Scores under a fixed rule mix two things: what the program allows and what the rule finds. The upper bound covers distance edits only, and one number at a time, so an edit that needs two numbers gets no credit
+anywhere. We added it after seeing the results, when the program in Figure~\ref{fig:example} contradicted our first reading of the cut scores.
+\paragraph{Scope.} The parts contain only sketches and straight extrusions, so fillets, revolutions and patterns are not tested. We tested three models from one family, all writing CadQuery, in cheaper settings than their authors'
+best. The cut finding describes the programs these models wrote, not what such models could learn.
+
+\section{Conclusion}
+Overlap is a better guide to editing than we expected, but differences in overlap between the released models did not carry over to editing, and overlap hides a weakness on cuts. Edit agreement can be measured wherever a construction history exists. It should be reported with an upper bound
+over single dimensions: without one, we would have blamed the models for much of what our matching rule missed. Training on programs that contain cuts is an obvious next thing to try. The code, part identifiers and edits can be shared; the parts themselves have to come from the dataset's authors, whose license does not
+allow redistribution.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{abracad} A.~Bharathi and R.~Muthuganapathy. ABRA-CAD: Geometry-guided reconstruction of CAD solids and construction programs. arXiv:2611.37420, 2026.
+\bibitem{histcad} X.~Dong et al. HistCAD: Constraint-aware parametric CAD histories for evaluating editability. arXiv:2602.19171, 2026.
+\bibitem{inversecsg} T.~Du et al. InverseCSG: Automatic conversion of 3D models to CSG trees. \emph{ACM Trans.\ Graph.} 37(6), 2018.
+\bibitem{cadreasoner} S.~Kabisov et al. CADReasoner: Iterative program editing for CAD reverse engineering. In \emph{Findings of CVPR}, 2026.
+\bibitem{micadangelo} A.~Karadeniz et al. MiCADangelo: Fine-grained reconstruction of constrained CAD models from 3D scans. In \emph{NeurIPS}, 2025.
+\bibitem{cadrille} M.~Kolodiazhnyi et al. cadrille: Multi-modal CAD reconstruction with reinforcement learning. arXiv:2505.22914, 2025.
+\bibitem{cadrecode} D.~Rukhovich et al. CAD-Recode: Reverse engineering CAD code from point clouds. In \emph{ICCV}, 2025.
+\bibitem{fusion} K.~D.~D.~Willis et al. Fusion 360 Gallery: A dataset and environment for programmatic CAD construction from human design sequences. \emph{ACM Trans.\ Graph.} 40(4), 2021.
+\end{thebibliography}
+\end{document}
