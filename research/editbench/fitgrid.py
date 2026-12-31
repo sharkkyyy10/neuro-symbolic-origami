@@ -61,6 +61,16 @@ def iou(a: np.ndarray, b: np.ndarray, w: np.ndarray) -> float:
     return float(w[a & b].sum() / w[a | b].sum())
 
 
+def pick_radius(found: list[tuple[float, float]]) -> int:
+    """Which of several circles on one axis an edit means, from (radius / edited radius, overlap).
+
+    The closest radius wins; between radii within 5% of the closest, the larger overlap does.
+    """
+    gap = np.abs(np.log([f[0] for f in found]))
+    near = np.flatnonzero(gap <= gap.min() + 0.05)
+    return int(min(near, key=lambda i: (-found[i][1], gap[i])))
+
+
 def fill(v: np.ndarray, f: np.ndarray, e: np.ndarray) -> np.ndarray:
     """Occupancy of a closed, outward-oriented mesh at the grid's cell centres.
 

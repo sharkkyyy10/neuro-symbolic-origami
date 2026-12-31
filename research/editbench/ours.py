@@ -24,6 +24,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+sys.path.insert(0, str(Path(__file__).parent))
+from fitgrid import pick_radius
+
 from nso import bench, container, neural, search
 from nso import program as P
 from nso.pipeline import field_fn
@@ -176,7 +179,7 @@ def edit_radius(
     n = np.array(rec["normal"])
     c = np.array(rec["centre"])
     r = rec["radius"]
-    best: tuple[float, P.Prim] | None = None
+    found: list[tuple[float, float, P.Prim]] = []
     for prim, chain in leaves(prog.root):
         if prim.kind not in RADIUS_DIMS:
             continue
@@ -188,12 +191,10 @@ def edit_radius(
         radius = max(abs(prim.dims[i]) for i in RADIUS_DIMS[prim.kind])
         if off > max(0.5 * r, AXIS_SLACK) or not 0.5 * r <= radius <= 2.0 * r:
             continue
-        score = overlap(region(prim, chain), tool)
-        if best is None or score > best[0]:
-            best = (score, prim)
-    if best is None:
+        found.append((radius / r, overlap(region(prim, chain), tool), prim))
+    if not found:
         return None, "no round primitive on the circle's axis"
-    score, prim = best
+    _, score, prim = found[pick_radius([f[:2] for f in found])]
     dims = list(prim.dims)
     for i in RADIUS_DIMS[prim.kind]:
         dims[i] = abs(dims[i]) * (1 + s)

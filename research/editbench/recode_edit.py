@@ -23,6 +23,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from cadcode import FRAME
+from fitgrid import pick_radius
 
 AXIS_SLACK = 2.0 / 128  # an axis this close counts as the same one, however small the circle
 _REGIONS: dict[int, np.ndarray] = {}
@@ -276,7 +277,7 @@ def match_radius(calls: list[dict[str, Any]], rec: dict[str, Any], tool: np.ndar
     n = np.array(rec["normal"])
     c0 = np.array(rec["centre"])
     r0 = rec["radius"]
-    best = None
+    found = []
     for i, c in enumerate(calls):
         if c["kind"] == "circle" and "centres" in c:
             axis, radius = np.array(c["normal"]), abs(c["r"]) * FRAME
@@ -292,12 +293,10 @@ def match_radius(calls: list[dict[str, Any]], rec: dict[str, Any], tool: np.ndar
         off = float(np.linalg.norm(d - np.outer(d @ axis, axis), axis=1).min())
         if off > max(0.5 * r0, AXIS_SLACK) or not 0.5 * r0 <= radius <= 2.0 * r0:
             continue
-        score = overlap(region(body), tool)
-        if best is None or score > best[0]:
-            best = (score, i)
-    if best is None:
+        found.append((radius / r0, overlap(region(body), tool), i))
+    if not found:
         return None, "no circle or cylinder on the circle's axis"
-    score, i = best
+    _, score, i = found[pick_radius([f[:2] for f in found])]
     c = calls[i]
     ov = (
         {"r": c["r"] * (1 + s)} if c["kind"] == "circle" else {"dims": [c["dims"][0], c["dims"][1] * (1 + s)]}
