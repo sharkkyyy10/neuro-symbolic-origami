@@ -93,4 +93,24 @@ holds the original JSON.
 
 ## Changes
 
-None.
+All made on 2026-12-31, after the first scoring of the test parts. No model was run again.
+
+1. **Radius matching (a fault).** The rule ranked circles on the same axis by how well their whole
+   feature overlapped the edited one. In a tube drawn as two circles in one sketch these tie, so an
+   edit of the bore could go to the outer wall. Now the closest radius wins, and overlap decides only
+   between radii within 5% of the closest. The change applies to every method. The paper gives the
+   numbers from before and after.
+2. **Related work.** MiCADangelo (arXiv 2510.23429, NeurIPS 2025) moves one sketch point in recovered
+   and in reference models and compares the edited solids, on 1,000 single-extrusion parts. So
+   comparing with the edited original is not new. What remains new here is dimension edits on
+   recorded multi-feature histories, scoring only the material that changed, and comparing released
+   models on it.
+3. **Extra analysis.** `causes.py` sorts low-agreement edits by cause. It was written after the first
+   results and is reported as exploratory.
+4. **Detached pieces.** `loose.py` finds edits that split the edited original into more pieces (12 of
+   1,027) and repeats the main numbers without them. Exploratory.
+5. **Upper bound.** The matching rule scored edits to the depth of a cut near 0 for the released
+   models. A worked example showed that one ordinary dimension reproduces the edit, which the rule
+   cannot find because it belongs to the neighbouring solid. `oracle.py` tries every single dimension
+   for low-scoring distance edits and keeps the best. The rule and its scores are unchanged; the
+   paper reports both, and claims about cuts rest on the upper bound.
